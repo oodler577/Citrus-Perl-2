@@ -1,0 +1,21 @@
+diff -ruNw postgresql-9.0.4/src/backend/Makefile postgresql-9.0.4-copy/src/backend/Makefile
+--- postgresql-9.0.4/src/backend/Makefile	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/backend/Makefile	2011-08-02 18:44:06.139000000 +0100
+@@ -41,7 +41,7 @@
+ LIBS := $(filter-out -lpgport, $(LIBS)) $(LDAP_LIBS_BE)
+ 
+ # The backend doesn't need everything that's in LIBS, however
+-LIBS := $(filter-out -lz -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
++LIBS := $(filter-out -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
+ 
+ ##########################################################################
+ 
+@@ -76,7 +76,7 @@
+ endif # cygwin
+ 
+ ifeq ($(PORTNAME), win32)
+-LIBS += -lsecur32
++LIBS += -lcrypt32 -lgdi32 -lsecur32
+ 
+ postgres: $(OBJS) postgres.def libpostgres.a $(WIN32RES)
+ 	$(DLLTOOL) --dllname $@$(X) --output-exp $@.exp --def postgres.def
