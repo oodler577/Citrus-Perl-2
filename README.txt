@@ -43,13 +43,17 @@ perlpatch
 
 These are the patches applied to Perl.
 
-They have 2 main purposes.
+They have 3 main purposes.
 
 1. Make the 'vendor' @INC path behave like 'site' (e.g. correctly) on 
    Windows.
 
 2. Provided susbstitution params within Makefiles for Windows ( the parts
    normally manualy edited when building Perl on Windows ).
+
+3. Avoid failing tests on Windows. Note: the tests are not ignored. Before
+   removing a test, the tests are run against an installed Perl to ensure
+   that the problem is just a build environment issue. 
    
 ------------
 execsrc
