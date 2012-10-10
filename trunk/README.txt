@@ -4,7 +4,7 @@ dependencies that need to be prebuilt first (such as libpq, libgd etc.)
 Whilst it would not be usual to include the build process for common
 external dependencies these may be included within Citrus in the future.
 
-For now, the lcoactiona nd plactform dependent scripts / notes used to
+For now, the location and platform dependent scripts / notes used to
 build these dependencies are included here.
 
 The code repository currently contains the following folders
@@ -24,11 +24,11 @@ CM::Build->new( config );
 Simply provides the locations of sources and target paths on the current
 machine. It should be clear from the code in the scripts what each call 
 should return. Simply replacing the returned params with hard coded
-paths and architecture would make the scripts fully operable.
+paths and architecture should make the scripts fully operable anywhere.
 
-The scripts are provided as a 'note' of how the esternal dependencies
+The scripts are provided as a 'note' of how the external dependencies
 were built. You may always simply consult the documentation of each
-dependency which should describe in full how to build.
+dependency which should describe in full how to build it.
 
 ------------
 perlconfig
@@ -48,13 +48,6 @@ They have 2 main purposes.
 1. Make the 'vendor' @INC path behave like 'site' (e.g. correctly) on 
    Windows.
 
-2. Provided susstitution params within Makefiles for Windows ( the parts
+2. Provided susbstitution params within Makefiles for Windows ( the parts
    normally manualy edited when building Perl on Windows ).
    
-   
-
-
-
-
-
-
