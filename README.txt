@@ -51,3 +51,9 @@ They have 2 main purposes.
 2. Provided susbstitution params within Makefiles for Windows ( the parts
    normally manualy edited when building Perl on Windows ).
    
+------------
+execsrc
+------------
+
+Source code for the dependent executables in Citrus
+
