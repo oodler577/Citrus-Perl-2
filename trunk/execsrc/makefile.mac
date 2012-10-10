@@ -1,0 +1,86 @@
+##//////////////////////////////////////////////////////////////////////////
+##// File          makefile.mac
+##// Copyright:    Copyright (c) 2012 Mark Dootson
+##// Licence:      This program is free software; you can redistribute it 
+##//               and/or modify it under the same terms as Perl itself
+##//////////////////////////////////////////////////////////////////////////
+
+# Define
+# CITRUSARCHI32 or CITRUSARCHI64 or CITRUSARCHU32
+# CITRUSROOT = perl path
+# e.g. make makefile.mac -DCITRUSARCHI32=1 -DCITRUSROOT=/Users/mark/myperl/CitrusPerl
+
+COREPATH=$(CITRUSROOT)/lib/CORE
+PERL=$(CITRUSROOT)/bin/perl
+INTOOLPATH=$(CITRUSROOT)
+
+ifdef CITRUSARCHI64
+CITRUSEXTRAFLAGS=-O3
+MACARCHES=-arch x86_64
+#SDK=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk
+SDK=/Developer/SDKs/MacOSX10.6.sdk
+MACOSMINVERSION=10.6
+RELDIR=osx/i64
+LD=g++
+CC=gcc
+MYLDFLAGS=
+endif
+
+ifdef CITRUSARCHI32
+CITRUSEXTRAFLAGS=-O3
+MACARCHES=-arch i386
+#SDK=/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.6.sdk
+SDK=/Developer/SDKs/MacOSX10.6.sdk
+MACOSMINVERSION=10.6
+RELDIR=osx/i32
+LD=g++
+CC=gcc
+MYLDFLAGS=
+endif
+
+ifdef CITRUSARCHU32
+CITRUSEXTRAFLAGS=-O3
+MACARCHES=-arch ppc -arch i386
+SDK=/Developer/SDKs/MacOSX10.4u.sdk
+MACOSMINVERSION=10.4
+RELDIR=osx/u32
+LD=g++-4.0
+CC=gcc-4.0
+MYLDFLAGS=
+endif
+
+LIBPERL=-lperl
+
+RM=rm -f
+MV=mv
+
+CFLAGS=$(CITRUSEXTRAFLAGS) -fno-common -DPERL_DARWIN -no-cpp-precomp $(MACARCHES) -isysroot $(SDK) -mmacosx-version-min=$(MACOSMINVERSION) -DUSE_SITECUSTOMIZE -fno-merge-constants -fno-strict-aliasing -pipe -I$(COREPATH)
+LDFLAGS=-s -L$(COREPATH) $(MYLDFLAGS) -O3 -Wl,-search_paths_first -O3 $(MACARCHES) -Wl,-syslibroot,$(SDK) -mmacosx-version-min=$(MACOSMINVERSION) -Wl,-headerpad_max_install_names -framework ApplicationServices
+
+LDLIBS= $(LIBPERL) -ldl -lm -lc 
+
+NOOP=$(PERL) -e1
+
+all:: distclean exec
+
+main.o:
+	$(CC) -c $(CFLAGS) main.c -o main.o
+
+clean:
+	-$(RM) main.o
+
+realclean: clean
+	-$(RM) ./$(RELDIR)/citrusexec ./$(RELDIR)/citrusany ./$(RELDIR)/citrusanyapp
+
+distclean: clean
+	-$(RM) ./$(RELDIR)/citrusexec ./$(RELDIR)/citrusany ./$(RELDIR)/citrusanyapp
+
+exec: main.o 
+	-$(LD) $(LDFLAGS) main.o $(LDLIBS) -o ./$(RELDIR)/citrusanyapp
+	strip ./$(RELDIR)/citrusanyapp
+	install_name_tool -change $(INTOOLPATH)/lib/CORE/libperl.dylib @executable_path/../../../../citrus/appdll/libperl.dylib $(RELDIR)/citrusanyapp
+	-$(LD) $(LDFLAGS) main.o $(LDLIBS) -o ./$(RELDIR)/citrusany
+	strip ./$(RELDIR)/citrusany
+	install_name_tool -change $(INTOOLPATH)/lib/CORE/libperl.dylib @executable_path/../citrus/dll/libperl.dylib $(RELDIR)/citrusany
+	-$(LD) $(LDFLAGS) main.o $(LDLIBS) -o ./$(RELDIR)/citrusexec
+	strip ./$(RELDIR)/citrusexec
