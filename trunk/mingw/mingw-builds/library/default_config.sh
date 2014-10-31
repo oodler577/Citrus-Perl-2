@@ -40,7 +40,7 @@ MINGW_W64_PKG_STRING="Built by MinGW-W64 project"
 # **************************************************************************
 
 PROJECT_ROOT_URL=http://sourceforge.net/projects/mingw-w64
-BUG_URL=$PROJECT_ROOT_URL
+BUG_URL=http://perlmingw.sf.net
 PROJECT_FS_ROOT_DIR=/home/frs/project/mingw-w64
 
 # **************************************************************************
