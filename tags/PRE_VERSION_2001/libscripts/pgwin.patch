@@ -1,0 +1,128 @@
+diff -ruNw postgresql-9.0.4/configure postgresql-9.0.4-copy/configure
+--- postgresql-9.0.4/configure	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/configure	2011-08-02 19:13:54.797000000 +0100
+@@ -8909,7 +8909,7 @@
+ #define HAVE_LIBEAY32 1
+ _ACEOF
+ 
+-  LIBS="-leay32 $LIBS"
++  LIBS="-leay32 -lcrypt32 -lgdi32 $LIBS"
+ 
+ else
+   { { $as_echo "$as_me:$LINENO: error: library 'eay32' is required for OpenSSL" >&5
+@@ -8973,7 +8973,7 @@
+   $as_echo "$as_me: failed program was:" >&5
+ sed 's/^/| /' conftest.$ac_ext >&5
+ 
+-	ac_cv_lib_ssleay32_SSL_library_init=no
++    ac_cv_lib_ssleay32_SSL_library_init=yes
+ fi
+ 
+ rm -rf conftest.dSYM
+@@ -29799,7 +29799,8 @@
+ if test -n "$CONFIG_FILES"; then
+ 
+ 
+-ac_cr=''
++ac_cr='
++'
+ ac_cs_awk_cr=`$AWK 'BEGIN { print "a\rb" }' </dev/null 2>/dev/null`
+ if test "$ac_cs_awk_cr" = "a${ac_cr}b"; then
+   ac_cs_awk_cr='\\r'
+diff -ruNw postgresql-9.0.4/contrib/sslinfo/Makefile postgresql-9.0.4-copy/contrib/sslinfo/Makefile
+--- postgresql-9.0.4/contrib/sslinfo/Makefile	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/contrib/sslinfo/Makefile	2011-08-02 16:00:54.329000000 +0100
+@@ -16,4 +16,4 @@
+ include $(top_srcdir)/contrib/contrib-global.mk
+ endif
+ 
+-SHLIB_LINK += $(filter -lssl -lcrypto -lssleay32 -leay32, $(LIBS))
++SHLIB_LINK += $(filter -lssl -lcrypto -leay32 -lssleay32 -lz, $(LIBS))
+diff -ruNw postgresql-9.0.4/src/backend/Makefile postgresql-9.0.4-copy/src/backend/Makefile
+--- postgresql-9.0.4/src/backend/Makefile	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/backend/Makefile	2011-08-02 18:44:06.139000000 +0100
+@@ -41,7 +41,7 @@
+ LIBS := $(filter-out -lpgport, $(LIBS)) $(LDAP_LIBS_BE)
+ 
+ # The backend doesn't need everything that's in LIBS, however
+-LIBS := $(filter-out -lz -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
++LIBS := $(filter-out -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
+ 
+ ##########################################################################
+ 
+@@ -76,7 +76,7 @@
+ endif # cygwin
+ 
+ ifeq ($(PORTNAME), win32)
+-LIBS += -lsecur32
++LIBS += -lcrypt32 -lgdi32 -lsecur32
+ 
+ postgres: $(OBJS) postgres.def libpostgres.a $(WIN32RES)
+ 	$(DLLTOOL) --dllname $@$(X) --output-exp $@.exp --def postgres.def
+diff -ruNw postgresql-9.0.4/src/include/c.h postgresql-9.0.4-copy/src/include/c.h
+--- postgresql-9.0.4/src/include/c.h	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/include/c.h	2011-08-02 16:04:07.612000000 +0100
+@@ -58,17 +58,21 @@
+ #endif
+ #include "postgres_ext.h"
+ 
+-#if _MSC_VER >= 1400 || defined(WIN64)
+-#define errcode __msvc_errcode
+-#include <crtdefs.h>
+-#undef errcode
+-#endif
+-
+ #include <stdio.h>
+ #include <stdlib.h>
+ #include <string.h>
+ #include <stddef.h>
+ #include <stdarg.h>
++
++/* note: __MINGW64_VERSION_MAJOR is related to both 32/bit gcc compiles by mingw-w64
++ * however it gots defined only after #include <any standard mingw header>
++ */
++#if _MSC_VER >= 1400 || defined(WIN64) || defined(__MINGW64_VERSION_MAJOR)
++#define errcode __msvc_errcode
++#include <crtdefs.h>
++#undef errcode
++#endif
++
+ #ifdef HAVE_STRINGS_H
+ #include <strings.h>
+ #endif
+diff -ruNw postgresql-9.0.4/src/include/port/win32.h postgresql-9.0.4-copy/src/include/port/win32.h
+--- postgresql-9.0.4/src/include/port/win32.h	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/include/port/win32.h	2011-08-02 16:04:07.615000000 +0100
+@@ -31,7 +31,7 @@
+  * The Mingw64 headers choke if this is already defined - they
+  * define it themselves.
+  */
+-#if !defined(WIN64) || defined(WIN32_ONLY_COMPILER)
++#if (!defined(WIN64) || defined(WIN32_ONLY_COMPILER)) && !defined(__MINGW64_VERSION_MAJOR)
+ #define _WINSOCKAPI_
+ #endif
+ #include <winsock2.h>
+diff -ruNw postgresql-9.0.4/src/interfaces/libpq/Makefile postgresql-9.0.4-copy/src/interfaces/libpq/Makefile
+--- postgresql-9.0.4/src/interfaces/libpq/Makefile	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/interfaces/libpq/Makefile	2011-08-02 18:42:08.420000000 +0100
+@@ -61,7 +61,7 @@
+ SHLIB_LINK += $(filter -lcrypt -ldes -lcom_err -lcrypto -lk5crypto -lkrb5 -lgssapi32 -lssl -lsocket -lnsl -lresolv -lintl $(PTHREAD_LIBS), $(LIBS)) $(LDAP_LIBS_FE)
+ endif
+ ifeq ($(PORTNAME), win32)
+-SHLIB_LINK += -lshfolder -lwsock32 -lws2_32 -lsecur32 $(filter -leay32 -lssleay32 -lcomerr32 -lkrb5_32, $(LIBS))
++SHLIB_LINK += -lssleay32 -leay32 -lz -lcrypt32 -lgdi32 -lshfolder -lws2_32 -lsecur32
+ endif
+ 
+ SHLIB_EXPORTS = exports.txt
+diff -ruNw postgresql-9.0.4/src/port/getaddrinfo.c postgresql-9.0.4-copy/src/port/getaddrinfo.c
+--- postgresql-9.0.4/src/port/getaddrinfo.c	2011-04-15 04:15:53.000000000 +0100
++++ postgresql-9.0.4-copy/src/port/getaddrinfo.c	2011-08-02 16:04:07.618000000 +0100
+@@ -329,7 +329,7 @@
+ 			return "Not enough memory";
+ #endif
+ #ifdef EAI_NODATA
+-#if !defined(WIN64) && !defined(WIN32_ONLY_COMPILER) /* MSVC/WIN64 duplicate */
++#if !defined(WIN64) && !defined(WIN32_ONLY_COMPILER) && !defined(__MINGW64_VERSION_MAJOR) /* MSVC/WIN64 duplicate */
+ 		case EAI_NODATA:
+ 			return "No host data of that type was found";
+ #endif
