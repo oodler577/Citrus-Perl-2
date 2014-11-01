@@ -3,6 +3,11 @@ use strict;
 use warnings;
 use Cwd;
 
+my $buildver  = '4.9.1';
+my $crtver    = 'v3';
+my $citrusrev = 1;
+my $bootstrap = 1;
+
 my ($bits, $exceptions) = @ARGV;
 
 print_help() unless($bits && $bits =~ /^32|64$/);
@@ -18,16 +23,17 @@ if( $bits eq '32') {
 }
 
 my @params = (
-   '--mode=gcc-4.9.1',
-   '--rt-version=v3',
-   '--rev=4',
+   qq(--mode=gcc-${buildver}),
+   qq(--rt-version=${crtver}),
+   qq(--rev=${citrusrev}),
    '--enable-languages=c,c++,fortran',
    '--use-lto',
    '--no-multilib',
    '--threads=posix',
-   '--bootstrap',
    qq(--exceptions=$exceptions),
 );
+
+push (@params, '--bootstrap') if $bootstrap;
 
 my $archparam = ( $bits eq '32' ) ? '--arch=i686' : '--arch=x86_64';
 
