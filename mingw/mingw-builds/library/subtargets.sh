@@ -66,6 +66,7 @@ function func_get_subtargets {
 				echo winpthreads; \
 			} \
 		)
+        expat
 	)
 
 	[[ $1 == gcc || $1 == clang ]] && {
@@ -103,16 +104,16 @@ function func_get_subtargets {
 		mingw-w64-tools-genidl
 		mingw-w64-tools-genpeimg
 		mingw-w64-tools-widl
-		${PYTHON_SUBTARGETS[@]}
-		gdbinit
-		gdb
-		gdb-wrapper
+		#${PYTHON_SUBTARGETS[@]}
+		#gdbinit
+		#gdb
+		#gdb-wrapper
 		make
 		3rdparty-post
 		cleanup
 		licenses
 		build-info
-		tests
+		#tests
 		$([[ $COMPRESSING_BINS == yes ]] && echo mingw-compress)
 	)
 
