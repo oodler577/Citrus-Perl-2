@@ -98,6 +98,7 @@ function func_get_subtargets {
 		libffi
 		expat
 		gdbm
+        openssl-citrus
 		xz-utils
 		ncurses
 		readline
