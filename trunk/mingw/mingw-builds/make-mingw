@@ -3,10 +3,10 @@ use strict;
 use warnings;
 use Cwd;
 
-my $buildver  = '4.8.3';
+my $buildver  = '4.9.2';
 my $crtver    = 'v3';
-my $citrusrev = 1;
-my $bootstrap = 1;
+my $citrusrev = '3.1';
+my $bootstrap = 0;
 my $dmakever  = '4-12';
 
 my ($bits, $exceptions) = @ARGV;
@@ -56,44 +56,44 @@ push @params, $brootparam;
 
 system('./build', @params) and die qq(failed to build mingw);
 
-# Build dmake
-$trunkdir =~ s/\/*mingw$//;
-
-my $srczip = qq($trunkdir/sources/libs/dmake-${dmakever}.tar.gz);
-
-my $dmaketarget   = ( $bits eq '32') ? 'i686-w64-mingw32' : 'x86_64-w64-mingw32';
-
-my $dmakebuilddir = qq($builddir/dmake-build);
-my $dmakeconfig = qq($builddir/dmake-${dmakever}/configure);
-system(qq(mkdir -p $dmakebuilddir)) and die qq(failed to make $dmakebuilddir directory);
-
-chdir($builddir);
-
-system(qq(tar xvzf $srczip)) and die qq(failed to extract $srczip);
-
-chdir($dmakebuilddir);
-
-my @dmakeparams = (
-
-	qq(--build=$dmaketarget),
-	qq(--target=$dmaketarget),
-	'--disable-dependency-tracking',
-	'--disable-nls',
-	'--disable-rpath',
-	'--enable-spawn',
-	'--enable-case-insensitive-file-system',
-	qq(--prefix=$dmakebuilddir/release),
-	qq(--datarootdir=$dmakebuilddir/release/bin),
-);
-
-my $toolbin = qq($trunkdir/mingw/mingw-builds/toolchains/mingw64/bin);
-
-$ENV{PATH} = qq($toolbin:)  . $ENV{PATH};
-
-system($dmakeconfig, @dmakeparams) and die q(Failed to configure dmake);
-system('make') and die q(Failed to make dmake);
-system('make install') and die q(Failed to install dmake);
-system(qq(strip release/bin/dmake.exe)) and die 'failed to strip dmake.exe';
+##### Build dmake
+####$trunkdir =~ s/\/*mingw$//;
+####
+####my $srczip = qq($trunkdir/sources/libs/dmake-${dmakever}.tar.gz);
+####
+####my $dmaketarget   = ( $bits eq '32') ? 'i686-w64-mingw32' : 'x86_64-w64-mingw32';
+####
+####my $dmakebuilddir = qq($builddir/dmake-build);
+####my $dmakeconfig = qq($builddir/dmake-${dmakever}/configure);
+####system(qq(mkdir -p $dmakebuilddir)) and die qq(failed to make $dmakebuilddir directory);
+####
+####chdir($builddir);
+####
+####system(qq(tar xvzf $srczip)) and die qq(failed to extract $srczip);
+####
+####chdir($dmakebuilddir);
+####
+####my @dmakeparams = (
+####
+####	qq(--build=$dmaketarget),
+####	qq(--target=$dmaketarget),
+####	'--disable-dependency-tracking',
+####	'--disable-nls',
+####	'--disable-rpath',
+####	'--enable-spawn',
+####	'--enable-case-insensitive-file-system',
+####	qq(--prefix=$dmakebuilddir/release),
+####	qq(--datarootdir=$dmakebuilddir/release/bin),
+####);
+####
+####my $toolbin = qq($trunkdir/mingw/mingw-builds/toolchains/mingw64/bin);
+####
+####$ENV{PATH} = qq($toolbin:)  . $ENV{PATH};
+####
+####system($dmakeconfig, @dmakeparams) and die q(Failed to configure dmake);
+####system('make') and die q(Failed to make dmake);
+####system('make install') and die q(Failed to install dmake);
+####system(qq(strip release/bin/dmake.exe)) and die 'failed to strip dmake.exe';
 
 sub print_help {
     my $msg = qq(usage : ./makecitrus bits exceptions\n\n);

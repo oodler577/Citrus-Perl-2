@@ -66,7 +66,6 @@ function func_get_subtargets {
 				echo winpthreads; \
 			} \
 		)
-        expat
 	)
 
 	[[ $1 == gcc || $1 == clang ]] && {
@@ -91,6 +90,18 @@ function func_get_subtargets {
 		readline
 		python-$python_version
 	)
+    
+    local readonly PERL_SUBTARGETS=(
+        libgnurx
+		bzip2
+		termcap
+		libffi
+		expat
+		gdbm
+		xz-utils
+		ncurses
+		readline
+    )
 
 	local readonly SUBTARGETS_PART2=(
 		mingw-w64-runtime-post
@@ -104,11 +115,13 @@ function func_get_subtargets {
 		mingw-w64-tools-genidl
 		mingw-w64-tools-genpeimg
 		mingw-w64-tools-widl
-		#${PYTHON_SUBTARGETS[@]}
+        #${PYTHON_SUBTARGETS[@]}
+		${PERL_SUBTARGETS[@]}
 		#gdbinit
 		#gdb
 		#gdb-wrapper
 		make
+        dmake
 		3rdparty-post
 		cleanup
 		licenses
