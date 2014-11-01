@@ -34,8 +34,12 @@
 
 # **************************************************************************
 
-readonly i686_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/4.9.1/threads-posix/{exceptions}/i686-4.9.1-release-posix-{exceptions}-rt_v3-rev0.7z"
-readonly x86_64_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.9.1/threads-posix/{exceptions}/x86_64-4.9.1-release-posix-{exceptions}-rt_v3-rev0.7z"
+#readonly i686_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/4.9.1/threads-posix/{exceptions}/i686-4.9.1-release-posix-{exceptions}-rt_v3-rev0.7z"
+#readonly x86_64_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.9.1/threads-posix/{exceptions}/x86_64-4.9.1-release-posix-{exceptions}-rt_v3-rev0.7z"
+
+readonly i686_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win32/Personal%20Builds/mingw-builds/4.8.3/threads-posix/{exceptions}/i686-4.8.3-release-posix-{exceptions}-rt_v3-rev0.7z"
+readonly x86_64_HOST_MINGW_PATH_URL="http://sourceforge.net/projects/mingw-w64/files/Toolchains%20targetting%20Win64/Personal%20Builds/mingw-builds/4.8.3/threads-posix/{exceptions}/x86_64-4.8.3-release-posix-{exceptions}-rt_v3-rev0.7z"
+
 
 # **************************************************************************
 

@@ -86,6 +86,7 @@ PKG_CONFIGURE_FLAGS=(
 	)
 	#
 	--enable-lto
+    --enable-plugins
 	#
 	--with-libiconv-prefix=$PREREQ_DIR/libiconv-$BUILD_ARCHITECTURE
 	#
