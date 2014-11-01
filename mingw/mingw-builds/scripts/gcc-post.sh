@@ -121,6 +121,8 @@ function gcc_post_install {
 
 gcc_post_install
 
+cp -f $PREFIX/bin/mingw32-make.exe $PREFIX/bin/gmake.exe > /dev/null 2>&1 || die "Cannot copy mingw32-make to gmake"
+
 echo -n "--> Switching to new compiler..."
 export PATH=$PREFIX/bin:$LIBS_DIR/bin:$ORIGINAL_PATH
 echo " done"
