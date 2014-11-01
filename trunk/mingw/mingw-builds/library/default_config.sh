@@ -34,13 +34,13 @@
 
 # **************************************************************************
 
-MINGW_W64_BUILDS_VERSION="MinGW-W64-builds-4.2.0"
+MINGW_W64_BUILDS_VERSION="MinGW-W64-builds-4.2.0-CP"
 MINGW_W64_PKG_STRING="Built by Citrus Perl Project"
 
 # **************************************************************************
 
 PROJECT_ROOT_URL=http://sourceforge.net/projects/mingw-w64
-BUG_URL=http://perlmingw.sf.net
+BUG_URL=http://www.citrusperl.com
 PROJECT_FS_ROOT_DIR=/home/frs/project/mingw-w64
 
 # **************************************************************************
