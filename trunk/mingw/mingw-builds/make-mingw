@@ -5,9 +5,8 @@ use Cwd;
 
 my $buildver  = '4.9.2';
 my $crtver    = 'v3';
-my $citrusrev = '3.1';
-my $bootstrap = 0;
-my $dmakever  = '4-12';
+my $citrusrev = '1.0';
+my $bootstrap = 1;
 
 my ($bits, $exceptions) = @ARGV;
 
@@ -22,6 +21,9 @@ if( $bits eq '32') {
 } else {
     print_help();
 }
+
+# install packages if needed
+## system('./install-packages.sh') and die 'Failed to install packages';
 
 my @params = (
    qq(--mode=gcc-${buildver}),
