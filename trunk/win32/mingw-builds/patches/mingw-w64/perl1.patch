@@ -1,0 +1,21 @@
+diff a/mingw-w64-headers/crt/setjmp.h b/mingw-w64-headers/crt/setjmp.h
+--- a/mingw-w64-headers/crt/setjmp.h	2014-10-31 18:01:15.757485600 +0000
++++ a/mingw-w64-headers/crt/setjmp.h	2014-10-31 18:23:46.888950500 +0000
+@@ -153,7 +153,7 @@
+ #ifndef USE_NO_MINGW_SETJMP_TWO_ARGS
+ #  ifndef _INC_SETJMPEX
+ #    ifdef _WIN64
+-#     if (__MINGW_GCC_VERSION < 40702)
++#     if (__MINGW_GCC_VERSION < 40702) || (defined(__USING_SJLJ_EXCEPTIONS__))
+ #      define setjmp(BUF) _setjmp((BUF), mingw_getsp())
+ #     else
+ #      define setjmp(BUF) _setjmp((BUF), __builtin_frame_address (0))
+@@ -166,7 +166,7 @@
+ #  else
+ #    undef setjmp
+ #    ifdef _WIN64
+-#     if (__MINGW_GCC_VERSION < 40702)
++#     if (__MINGW_GCC_VERSION < 40702) || (defined(__USING_SJLJ_EXCEPTIONS__))
+ #      define setjmp(BUF) _setjmpex((BUF), mingw_getsp())
+ #      define setjmpex(BUF) _setjmpex((BUF), mingw_getsp())
+ #     else
