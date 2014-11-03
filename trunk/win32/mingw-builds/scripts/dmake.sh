@@ -2,14 +2,17 @@
 #
 # The BSD 3-Clause License. http://www.opensource.org/licenses/BSD-3-Clause
 #
-# This file is part of Citrus Perl Additions to 'MinGW-W64' project.
+# This file is part of 'Citrus Perl' project.
+# Copyright (c) 2014 mark Dootson
+#
+# Project: Citrus Perl ( http://sourceforge.net/projects/citrusperl/ )
+#
+# taken from original scripts that are part of MinGW-W64 project
 # Copyright (c) 2011,2012,2013,2014 by niXman (i dotty nixman doggy gmail dotty com)
 # Copyright (c) 2012,2013,2014 by Alexpux (alexpux doggy gmail dotty com)
-# Copyright (c) 2014 by Mark Dootson
 # All rights reserved.
 #
-# Project: MinGW-W64   ( http://sourceforge.net/projects/mingw-w64/ )
-# Project: Citrus Perl ( http://sourceforge.net/projects/citrusperl/ )
+# Project: MinGW-W64 ( http://sourceforge.net/projects/mingw-w64/ )
 #
 # Redistribution and use in source and binary forms, with or without 
 # modification, are permitted provided that the following conditions are met:
@@ -34,7 +37,6 @@
 # OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE 
 # USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
-
 # **************************************************************************
 
 PKG_VERSION=4.12

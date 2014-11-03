@@ -973,6 +973,23 @@ function func_create_mingw_archive_name {
 	echo "$_archive.7z"
 }
 
+function func_create_citrus_archive_name {
+	# $1 - build root dir
+	# $2 - sources root dir
+	# $3 - gcc name
+	# $4 - architecture
+	# $5 - exceptions model
+	# $6 - threads model
+	# $7 - revision number
+    # $8 - archive suffix
+    
+    local _citrusbase="mingw-perl";
+    
+    local _archive=$1/$_citrusbase-$3-$4-$7
+
+	echo "$_archive.$8"
+}
+
 # **************************************************************************
 
 function func_create_sources_archive_name {
