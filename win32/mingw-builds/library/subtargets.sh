@@ -129,7 +129,9 @@ function func_get_subtargets {
 		licenses
 		build-info
 		#tests
+        #citrus-cleanup
 		$([[ $COMPRESSING_BINS == yes ]] && echo mingw-compress)
+        $([[ $COMPRESSING_BINS == yes ]] && echo citrus-compress)
 	)
 
 	case $1 in

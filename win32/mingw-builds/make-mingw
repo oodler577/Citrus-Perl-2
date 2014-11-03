@@ -8,11 +8,11 @@ my $crtver    = 'v3';
 my $citrusrev = '1.0';
 my $bootstrap = 1;
 
-my ($bits, $exceptions) = @ARGV;
+my ($bits ) = @ARGV;
 
 print_help() unless($bits && $bits =~ /^32|64$/);
 
-$exceptions ||= ( $bits eq '32') ? 'sjlj' : 'seh';
+my $exceptions = ( $bits eq '32') ? 'sjlj' : 'seh';
 
 if( $bits eq '32') {
     print_help() unless($exceptions =~ /^sjlj|dwarf$/);
@@ -21,11 +21,6 @@ if( $bits eq '32') {
 } else {
     print_help();
 }
-
-# install packages if needed
-## system('./install-packages.sh') and die 'Failed to install packages';
-
-#args    : --mode=gcc-4.9.2 --buildroot=/c/mingw492 --rt-version=v3 --rev=0 --bootstrap --jobs=4 --threads=posix --exceptions=seh --arch=x86_64 --bin-compress
 
 my $rootpart = $buildver;
 $rootpart =~ s/\.//g;
@@ -47,19 +42,11 @@ my @params = (
 
 push (@params, '--bootstrap') if $bootstrap;
 
-
 my $trunkdir = Cwd::realpath($0);
 $trunkdir =~ s/\/*make-mingw$//;
 $trunkdir =~ s/\/*mingw-builds$//;
 
-#$builddir .= qq(/builds/$bits/$exceptions);
-#system(qq(mkdir -p $builddir)) and die qq(failed to make $builddir directory);
-
-#print qq(Target Build Path = $builddir\n);
-
-#my $brootparam = 
-
-#push @params, $brootparam;
+$ENV{PATH} = '/usr/local/bin:/usr/bin:/bin:/opt/bin:/c/WINDOWS/system32:/c/WINDOWS:/c/WINDOWS/System32/Wbem:/usr/bin/site_perl:/usr/bin/vendor_perl:/usr/bin/core_perl';
 
 system('./build', @params) and die qq(failed to build mingw);
 
