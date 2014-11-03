@@ -41,6 +41,7 @@ my @params = (
 );
 
 push (@params, '--bootstrap') if $bootstrap;
+push (@params, '--no-multilib') if $exceptions eq 'sjlj';
 
 my $trunkdir = Cwd::realpath($0);
 $trunkdir =~ s/\/*make-mingw$//;
