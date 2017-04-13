@@ -40,7 +40,7 @@
 
 # **************************************************************************
 
-PKG_VERSION=1.0.1j
+PKG_VERSION=1.0.1k
 PKG_NAME=openssl-${PKG_VERSION}
 PKG_DIR_NAME=openssl-${PKG_VERSION}
 PKG_TYPE=.tar.gz
