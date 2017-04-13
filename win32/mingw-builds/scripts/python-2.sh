@@ -1,40 +1,41 @@
+
 #
 # The BSD 3-Clause License. http://www.opensource.org/licenses/BSD-3-Clause
 #
-# This file is part of 'MinGW-W64' project.
-# Copyright (c) 2011,2012,2013,2014 by niXman (i dotty nixman doggy gmail dotty com)
-# Copyright (c) 2012,2013,2014 by Alexpux (alexpux doggy gmail dotty com)
+# This file is part of MinGW-W64(mingw-builds: https://github.com/niXman/mingw-builds) project.
+# Copyright (c) 2011-2015 by niXman (i dotty nixman doggy gmail dotty com)
+#                        ,by Alexpux (alexpux doggy gmail dotty com)
 # All rights reserved.
 #
 # Project: MinGW-W64 ( http://sourceforge.net/projects/mingw-w64/ )
 #
-# Redistribution and use in source and binary forms, with or without 
+# Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
-# - Redistributions of source code must retain the above copyright 
+# - Redistributions of source code must retain the above copyright
 #     notice, this list of conditions and the following disclaimer.
-# - Redistributions in binary form must reproduce the above copyright 
-#     notice, this list of conditions and the following disclaimer in 
+# - Redistributions in binary form must reproduce the above copyright
+#     notice, this list of conditions and the following disclaimer in
 #     the documentation and/or other materials provided with the distribution.
-# - Neither the name of the 'MinGW-W64' nor the names of its contributors may 
-#     be used to endorse or promote products derived from this software 
+# - Neither the name of the 'MinGW-W64' nor the names of its contributors may
+#     be used to endorse or promote products derived from this software
 #     without specific prior written permission.
 #
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR 
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 # A PARTICULAR PURPOSE ARE DISCLAIMED.
-# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY 
-# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES 
-# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS 
-# OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
-# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
-# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE 
+# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+# OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE
 # USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
 # **************************************************************************
 
-PKG_VERSION=2.7.8
+PKG_VERSION=2.7.9
 PKG_NAME=Python-${PKG_VERSION}
 PKG_DIR_NAME=Python-${PKG_VERSION}
 PKG_TYPE=.tar.xz
@@ -68,7 +69,6 @@ PKG_PATCHES=(
 	Python2/0230-MINGW-AC_LIBOBJ-replacement-of-fileblocks.patch
 	Python2/0250-MINGW-compiler-customize-mingw-cygwin-compilers.patch
 	Python2/0270-CYGWIN-issue13756-Python-make-fail-on-cygwin.patch
-	Python2/0280-issue17219-add-current-dir-in-library-path-if-buildi.patch
 	Python2/0290-issue6672-v2-Add-Mingw-recognition-to-pyport.h-to-al.patch
 	Python2/0300-MINGW-configure-for-shared-build.patch
 	Python2/0310-MINGW-dynamic-loading-support.patch
@@ -85,7 +85,6 @@ PKG_PATCHES=(
 	Python2/0420-MINGW-use-Mingw32CCompiler-as-default-compiler-for-m.patch
 	Python2/0430-MINGW-find-import-library.patch
 	Python2/0440-MINGW-setup-_ssl-module.patch
-	Python2/0450-MINGW-export-_PyNode_SizeOf-as-PyAPI-for-parser-modu.patch
 	Python2/0460-MINGW-generalization-of-posix-build-in-sysconfig.py.patch
 	Python2/0462-MINGW-support-stdcall-without-underscore.patch
 	Python2/0480-MINGW-generalization-of-posix-build-in-distutils-sys.patch
@@ -122,7 +121,9 @@ PKG_PATCHES=(
 	Python2/0830-add-build-sysroot-config-option.patch
 	Python2/0840-add-builddir-to-library_dirs.patch
 	Python2/0850-cross-PYTHON_FOR_BUILD-gteq-276-and-fullpath-it.patch
+	Python2/0855-mingw-fix-ssl-dont-use-enum_certificates.patch
 	Python2/0860-mingw-build-optimized-ext.patch
+	Python2/0870-mingw-add-LIBPL-to-library-dirs.patch
 	Python2/0910-fix-using-dllhandle-and-winver-mingw.patch
 	Python2/1000-dont-link-with-gettext.patch
 	Python2/1010-ctypes-python-dll.patch

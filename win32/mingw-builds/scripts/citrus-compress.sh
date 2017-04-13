@@ -38,6 +38,31 @@
 #
 # **************************************************************************
 
+function func_create_citrus_archive_name {
+	# $1 - build root dir
+	# $2 - sources root dir
+	# $3 - gcc name
+	# $4 - architecture
+	# $5 - exceptions model
+	# $6 - threads model
+	# $7 - revision number
+    # $8 - archive suffix
+
+	#local _archive=$1/$4-$( \
+	#	func_map_gcc_name_to_gcc_build_name \
+	#		$2 \
+	#		$3 \
+	#)-$6-$5
+    
+    local _archive=$1/mingw-perl-$3-$4
+	
+	[[ -n $7 ]] && {
+		_archive=$_archive-$7
+	}
+
+	echo "$_archive.$8"
+}
+
 function func_compress_citrus_zip() {
     local _archive_suffix=zip
     local _zipfolder=mingw$(func_get_arch_bit ${BUILD_ARCHITECTURE})

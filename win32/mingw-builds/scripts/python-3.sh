@@ -1,40 +1,41 @@
+
 #
 # The BSD 3-Clause License. http://www.opensource.org/licenses/BSD-3-Clause
 #
-# This file is part of 'MinGW-W64' project.
-# Copyright (c) 2011,2012,2013,2014 by niXman (i dotty nixman doggy gmail dotty com)
-# Copyright (c) 2012,2013,2014 by Alexpux (alexpux doggy gmail dotty com)
+# This file is part of MinGW-W64(mingw-builds: https://github.com/niXman/mingw-builds) project.
+# Copyright (c) 2011-2015 by niXman (i dotty nixman doggy gmail dotty com)
+#                        ,by Alexpux (alexpux doggy gmail dotty com)
 # All rights reserved.
 #
 # Project: MinGW-W64 ( http://sourceforge.net/projects/mingw-w64/ )
 #
-# Redistribution and use in source and binary forms, with or without 
+# Redistribution and use in source and binary forms, with or without
 # modification, are permitted provided that the following conditions are met:
-# - Redistributions of source code must retain the above copyright 
+# - Redistributions of source code must retain the above copyright
 #     notice, this list of conditions and the following disclaimer.
-# - Redistributions in binary form must reproduce the above copyright 
-#     notice, this list of conditions and the following disclaimer in 
+# - Redistributions in binary form must reproduce the above copyright
+#     notice, this list of conditions and the following disclaimer in
 #     the documentation and/or other materials provided with the distribution.
-# - Neither the name of the 'MinGW-W64' nor the names of its contributors may 
-#     be used to endorse or promote products derived from this software 
+# - Neither the name of the 'MinGW-W64' nor the names of its contributors may
+#     be used to endorse or promote products derived from this software
 #     without specific prior written permission.
 #
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS 
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT 
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR 
+# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
 # A PARTICULAR PURPOSE ARE DISCLAIMED.
-# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY 
-# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES 
-# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS 
-# OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER 
-# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, 
-# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE 
+# IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY
+# DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
+# (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+# OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+# CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+# OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE
 # USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #
 
 # **************************************************************************
 
-PKG_VERSION=3.4.1
+PKG_VERSION=3.4.3
 PKG_NAME=Python-${PKG_VERSION}
 PKG_DIR_NAME=Python-${PKG_VERSION}
 PKG_TYPE=.tar.xz
@@ -71,7 +72,6 @@ PKG_PATCHES=(
 	Python3/0250-MINGW-compiler-customize-mingw-cygwin-compilers.patch
 	Python3/0260-MINGW-compiler-enable-new-dtags.patch
 	Python3/0270-CYGWIN-issue13756-Python-make-fail-on-cygwin.patch
-	Python3/0280-issue17219-add-current-dir-in-library-path-if-buildi.patch
 	Python3/0290-issue6672-v2-Add-Mingw-recognition-to-pyport.h-to-al.patch
 	Python3/0300-MINGW-configure-for-shared-build.patch
 	Python3/0310-MINGW-dynamic-loading-support.patch
@@ -79,7 +79,7 @@ PKG_PATCHES=(
 	Python3/0330-MINGW-ignore-main-program-for-frozen-scripts.patch
 	Python3/0340-MINGW-setup-exclude-termios-module.patch
 	Python3/0350-MINGW-setup-_multiprocessing-module.patch
-	Python3//0360-MINGW-setup-select-module.patch
+	Python3/0360-MINGW-setup-select-module.patch
 	Python3/0370-MINGW-setup-_ctypes-module-with-system-libffi.patch
 	Python3/0380-MINGW-defect-winsock2-and-setup-_socket-module.patch
 	Python3/0390-MINGW-exclude-unix-only-modules.patch
@@ -88,7 +88,6 @@ PKG_PATCHES=(
 	Python3/0420-MINGW-use-Mingw32CCompiler-as-default-compiler-for-m.patch
 	Python3/0430-MINGW-find-import-library.patch
 	Python3/0440-MINGW-setup-_ssl-module.patch
-	Python3/0450-MINGW-export-_PyNode_SizeOf-as-PyAPI-for-parser-modu.patch
 	Python3/0460-MINGW-generalization-of-posix-build-in-sysconfig.py.patch
 	Python3/0462-MINGW-support-stdcall-without-underscore.patch
 	Python3/0464-use-replace-instead-rename-to-avoid-failure-on-windo.patch
@@ -101,12 +100,11 @@ PKG_PATCHES=(
 	Python3/0530-mingw-system-libffi.patch
 	Python3/0540-mingw-semicolon-DELIM.patch
 	Python3/0550-mingw-regen-use-stddef_h.patch
+	Python3/0555-msys-mingw-prefer-unix-sep-if-MSYSTEM.patch
 	Python3/0560-mingw-use-posix-getpath.patch
 	Python3/0565-mingw-add-ModuleFileName-dir-to-PATH.patch
 	Python3/0570-mingw-add-BUILDIN_WIN32_MODULEs-time-msvcrt.patch
-	Python3/0580-mingw32-test-REPARSE_DATA_BUFFER.patch
 	Python3/0590-mingw-INSTALL_SHARED-LDLIBRARY-LIBPL.patch
-	Python3/0600-msys-mingw-prefer-unix-sep-if-MSYSTEM.patch
 	Python3/0610-msys-cygwin-semi-native-build-sysconfig.patch
 	Python3/0620-mingw-sysconfig-like-posix.patch
 	Python3/0630-mingw-_winapi_as_builtin_for_Popen_in_cygwinccompiler.patch
@@ -130,8 +128,13 @@ PKG_PATCHES=(
 	Python3/0830-ctypes-python-dll.patch
 	Python3/0840-gdbm-module-includes.patch
 	Python3/0850-use-gnu_printf-in-format.patch
+	Python3/0890-mingw-build-optimized-ext.patch
+	Python3/0900-cygwinccompiler-dont-strip-modules-if-pydebug.patch
+	Python3/0910-fix-using-dllhandle-and-winver-mingw.patch
+	Python3/0920-mingw-add-LIBPL-to-library-dirs.patch
 	Python3/1000-fix-building-posixmodule.patch
 	Python3/1010-install-msilib.patch
+	Python3/1500-mingw-w64-dont-look-in-DLLs-folder-for-python-dll.patch
 )
 
 #

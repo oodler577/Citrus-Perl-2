@@ -53,6 +53,10 @@ PKG_PRIORITY=extra
 
 PKG_PATCHES=()
 
+#PKG_PATCHES=(
+#     dmake/mingw.patch
+#)
+
 #
 
 PKG_CONFIGURE_FLAGS=(

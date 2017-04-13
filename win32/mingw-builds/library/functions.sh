@@ -1,9 +1,10 @@
+
 #
 # The BSD 3-Clause License. http://www.opensource.org/licenses/BSD-3-Clause
 #
-# This file is part of 'MinGW-W64' project.
-# Copyright (c) 2011,2012,2013,2014 by niXman (i dotty nixman doggy gmail dotty com)
-# Copyright (c) 2012,2013,2014 by Alexpux (alexpux doggy gmail dotty com)
+# This file is part of MinGW-W64(mingw-builds: https://github.com/niXman/mingw-builds) project.
+# Copyright (c) 2011-2015 by niXman (i dotty nixman doggy gmail dotty com)
+#                        ,by Alexpux (alexpux doggy gmail dotty com)
 # All rights reserved.
 #
 # Project: MinGW-W64 ( http://sourceforge.net/projects/mingw-w64/ )
@@ -102,6 +103,7 @@ function func_show_log {
 	# $1 - log file
 	[[ $SHOW_LOG_ON_ERROR == yes ]] && $LOGVIEWER $1 &
 }
+
 # **************************************************************************
 
 function func_check_tools {
@@ -109,7 +111,7 @@ function func_check_tools {
 	local _list=( $1 )
 	local _it=
 	local _err=
-	
+
 	echo -n "-> Checking for necessary tools... "
 	for _it in ${_list[@]}; do
 		command -v "$_it" > /dev/null 2>&1
@@ -164,12 +166,12 @@ function func_get_reverse_arch {
 
 function func_get_filename_extension {
 	# $1 - filename
-	
+
 	local _filename=$1
 	local _ext=
 	local _finish=0
 	case "${_filename##*.}" in
-		bz2|gz|lzma|xz) 
+		bz2|gz|lzma|xz)
 			_ext=$_ext'.'${_filename##*.}
 			_filename=${_filename%$_ext}
 			local _sub_ext=$(func_get_filename_extension $_filename)
@@ -188,7 +190,7 @@ function func_check_languages {
 	local langs=( ${1//,/ } )
 	local lang=
 	local _lang_err=
-	
+
 	[[ ${#langs[@]} == 0 ]] && {
 		die "you must specify languages to build. terminate."
 	} || {
@@ -206,10 +208,10 @@ function func_check_languages {
 
 function func_test_vars_list_for_null {
 	# $1 - array of vars
-	
+
 	local list=( $1 )
 	local it=
-	
+
 	for it in ${list[@]}; do
 		eval "test -z $it"
 		[[ $? == 0 ]] && { die "var \"$it\" is NULL. terminate."; }
@@ -251,7 +253,7 @@ function func_find_logviewer {
 			return 0;
 		}
 	done
-	
+
 	return 1
 }
 
@@ -291,7 +293,7 @@ function func_absolute_to_relative {
 
 # download the sources
 function func_download {
-	# $1 - list of URLs	
+	# $1 - list of URLs
 
 	local -a _list=( "${!1}" )
 	[[ ${#_list[@]} == 0 ]] && {
@@ -319,7 +321,7 @@ function func_download {
 		local _root=$SRCS_DIR
 		local _module=
 		local _lib_name=
-		
+
 		local _index=1
 		while [ "$_index" -lt "${#_params[@]}" ]; do
 			local _params2=( $(echo ${_params[$_index]} | sed 's|:| |g') )
@@ -409,7 +411,7 @@ function func_download {
 						}
 						_result=$?
 					;;
-				esac	
+				esac
 			} || {
 				_lib_name=$SRCS_DIR/$_filename
 				[[ -f $_lib_name ]] && {
@@ -435,7 +437,7 @@ function func_download {
 			}
 		} || {
 			echo "---> $_filename downloaded"
-		}	
+		}
 	done
 }
 
@@ -465,7 +467,7 @@ function func_uncompress {
 		local _dir=
 		local _root=$SRCS_DIR
 		local _lib_name=
-		
+
 		local _index=1
 		while [ "$_index" -lt "${#_params[@]}" ]
 		do
@@ -524,18 +526,17 @@ function func_execute {
 	# $2 - src dir name
 	# $3 - message
 	# $4 - log suffix
-	# $5 - log dir
-	# $6 - commands list
+	# $5 - commands list
 
 	local _result=0
-	local -a _commands=( "${!6}" )
+	local -a _commands=( "${!5}" )
 	local it=
-	
+
 	local _index=0
 	((_index=${#_commands[@]}-1))
 	local _cmd_marker_name=$1/$2/exec-$4-$_index.marker
 	[[ -f $_cmd_marker_name ]] && {
-		echo "---> executed"
+		echo "---> $4 executed"
 		return $_result
 	}
 	_index=0
@@ -578,15 +579,14 @@ function func_execute {
 function func_apply_patches {
 	# $1 - srcs dir name
 	# $2 - src dir name
-	# $3 - logs dir
-	# $4 - patches dir
-	# $5 - patches list
-	
+	# $3 - patches dir
+	# $4 - patches list
+
 	local _result=0
 	local it=
 	local applevel=
 	local _index=0
-	local -a _list=( "${!5}" )
+	local -a _list=( "${!4}" )
 	[[ ${#_list[@]} == 0 ]] && return 0
 
 	((_index=${#_list[@]}-1))
@@ -603,24 +603,24 @@ function func_apply_patches {
 	for it in ${_list[@]} ; do
 		local _patch_marker_name=$1/$2/_patch-$_index.marker
 		local _patch_log_name=$1/$2/patch-$_index.log
+		local _patch_file=$3/${it}
 
 		[[ ! -f $_patch_marker_name ]] && {
-			[[ -f $PATCHES_DIR/${it} ]] || die "Patch $4/${it} not found!"
+			[[ -f $_patch_file ]] || die "Patch $_patch_file not found!"
 			local _level=
 			local _found=no
 			pushd $1/$2 > /dev/null
 			for _level in 0 1 2 3; do
 				local _applevel=$_level
-				patch -p$_level --dry-run -i $4/${it} > $_patch_log_name 2>&1
+				patch -p$_level --dry-run -i $_patch_file > $_patch_log_name 2>&1
 				_result=$?
 				[[ $_result == 0 ]] && {
 					_found=yes
 					break
 				}
 			done
-			#echo "patch=\"${it}\", _found=$_found, _applevel=$_applevel"
 			[[ $_found == yes ]] && {
-				patch -p$_applevel -i $4/${it} > $_patch_log_name 2>&1
+				patch -p$_applevel -i $_patch_file > $_patch_log_name 2>&1
 				_result=$?
 				[[ $_result == 0 ]] && {
 					touch $_patch_marker_name
@@ -673,6 +673,8 @@ function func_configure {
 	}
 
 	[[ ! -f $_marker ]] && {
+		#echo "CFLAGS=\"$CFLAGS\", CXXFLAGS=\"$CXXFLAGS\", CPPFLAGS=\"$CPPFLAGS\", LDFLAGS=\"$LDFLAGS\""
+		#echo "ARGS=\"${3}\""
 		echo -n "--> configure..."
 		pushd $5/$_subbuilddir > /dev/null
 		[[ $6 == yes ]] && {
@@ -757,7 +759,7 @@ function func_test {
 	local CC_FLAGS="-O2"
 	local CXX_FLAGS="$CC_FLAGS"
 	local LD_FLAGS="-s"
-	
+
 	local _result=0
 	local -a _list=( "${!2}" )
 	local arch_it=
@@ -870,7 +872,7 @@ function func_install_toolchain {
 	# $4 - i686-mingw URL
 	# $5 - x86_64-mingw URL
 
-	[[ $USE_MULTILIB == yes ]] && {
+	[[ $USE_MULTILIB == yes || -z ${BUILD_ARCHITECTURE} ]] && {
 		local _arch=both
 	} || {
 		local _arch=$BUILD_ARCHITECTURE
@@ -914,9 +916,10 @@ function func_map_gcc_name_to_gcc_version {
 		gcc-?.?.?)			echo "${1/gcc-/}" ;;
 		gcc-4_6-branch)	echo "4.6.5" ;;
 		gcc-4_7-branch)	echo "4.7.4" ;;
-		gcc-4_8-branch)	echo "4.8.3" ;;
-		gcc-4_9-branch)	echo "4.9.1" ;;
-		gcc-trunk)			echo "4.10.0" ;;
+		gcc-4_8-branch)	echo "4.8.6" ;;
+		gcc-4_9-branch)	echo "4.9.3" ;;
+		gcc-5-branch)	echo "5.3.0" ;;
+		gcc-trunk)			echo "6.0.0" ;;
 		*) die "gcc name error: $1. terminate." ;;
 	esac
 }
@@ -973,23 +976,6 @@ function func_create_mingw_archive_name {
 	echo "$_archive.7z"
 }
 
-function func_create_citrus_archive_name {
-	# $1 - build root dir
-	# $2 - sources root dir
-	# $3 - gcc name
-	# $4 - architecture
-	# $5 - exceptions model
-	# $6 - threads model
-	# $7 - revision number
-    # $8 - archive suffix
-    
-    local _citrusbase="mingw-perl";
-    
-    local _archive=$1/$_citrusbase-$3-$4-$7
-
-	echo "$_archive.$8"
-}
-
 # **************************************************************************
 
 function func_create_sources_archive_name {
@@ -1023,17 +1009,8 @@ function func_create_mingw_upload_cmd {
 	# $7 - threads model
 	# $8 - exceptions model
 
-	local _upload_cmd="sshpass -p $3 scp $5 $2@frs.sourceforge.net:$PROJECT_FS_ROOT_DIR/host-windows"
-	local _gcc_type=$(func_map_gcc_name_to_gcc_type $4)
 	local _gcc_version=$(func_map_gcc_name_to_gcc_version $4)
-
-	[[ $_gcc_type == release ]] && {
-		_upload_cmd="$_upload_cmd/releases/$_gcc_version"
-	} || {
-		_upload_cmd="$_upload_cmd/testing/$_gcc_version"
-	}
-
-	_upload_cmd="$_upload_cmd/$( [[ $6 == i686 ]] && echo 32-bit || echo 64-bit )/threads-$7/$8"
+	local _upload_cmd="sshpass -p $3 scp $5 $2@frs.sourceforge.net:$PROJECT_FS_ROOT_DIR/'Toolchains\ targetting\ Win$( [[ $6 == i686 ]] && echo 32 || echo 64 )/Personal\ Builds/mingw-builds/$_gcc_version/threads-$7/$8'"
 
 	echo "$_upload_cmd"
 }
@@ -1047,7 +1024,9 @@ function func_create_sources_upload_cmd {
 	# $4 - gcc name
 	# $5 - archive name
 
-	echo "sshpass -p $3 scp $5 $2@frs.sourceforge.net:$PROJECT_FS_ROOT_DIR/mingw-sources/$(func_map_gcc_name_to_gcc_version $4)"
+	local _upload_cmd="sshpass -p $3 scp $5 $2@frs.sourceforge.net:$PROJECT_FS_ROOT_DIR/'Toolchain\ sources/Personal\ Builds/mingw-builds/$(func_map_gcc_name_to_gcc_version $4)'"
+
+	echo "$_upload_cmd"
 }
 
 # **************************************************************************
@@ -1059,17 +1038,11 @@ function func_create_url_for_archive {
 	# $4 - threads model
 	# $5 - exceptions model
 
-	local _upload_url="$1/files/host-windows"
-	local _gcc_type=$(func_map_gcc_name_to_gcc_type $2)
 	local _gcc_version=$(func_map_gcc_name_to_gcc_version $2)
+	local _upload_url="$1/files/Toolchains targetting Win$( [[ $3 == i686 ]] && echo 32 || echo 64 )/Personal Builds/mingw-builds/$_gcc_version/threads-$4/$5"
+	_upload_url=${_upload_url// /%20}
 
-	[[ $_gcc_type == release ]] && {
-		_upload_url="$_upload_url/releases/$_gcc_version"
-	} || {
-		_upload_url="$_upload_url/testing/$_gcc_version"
-	}
-
-	echo "$_upload_url/$( [[ $3 == i686 ]] && echo 32-bit || echo 64-bit )/threads-$4/$5"
+	echo "$_upload_url"
 }
 
 function func_update_repository_file {
@@ -1081,10 +1054,10 @@ function func_update_repository_file {
 	# $6 - revision
 	# $7 - url for archive
 	# $8 - archive file name
-	
+
 	[[ ! -f $1 ]] && { die "repository file \"$1\" is not exists. terminate."; }
-	
-	printf "%5s|%3s|%5s|%-5s|%-5s|%s\n" $2 $3 $4 $5 "rev$6" "$7/$8" >> $1
+
+	printf "%5s|%-6s|%5s|%-5s|%-5s|%s\n" $2 $3 $4 $5 "rev$6" "$7/$8" >> $1
 }
 
 function func_create_repository_file_upload_cmd {
@@ -1092,7 +1065,7 @@ function func_create_repository_file_upload_cmd {
 	# $2 - sf user name
 	# $3 - sf user password
 
-	echo "sshpass -p $3 scp $1 $2@frs.sourceforge.net:$$PROJECT_FS_ROOT_DIR/host-windows"
+	echo "sshpass -p $3 scp $1 $2@frs.sourceforge.net:$PROJECT_FS_ROOT_DIR/'Toolchains\ targetting\ Win32/Personal\ Builds/mingw-builds/installer'"
 }
 
 # **************************************************************************

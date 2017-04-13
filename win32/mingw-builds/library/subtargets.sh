@@ -1,9 +1,10 @@
+
 #
 # The BSD 3-Clause License. http://www.opensource.org/licenses/BSD-3-Clause
 #
-# This file is part of 'MinGW-W64' project.
-# Copyright (c) 2011,2012,2013,2014 by niXman (i dotty nixman doggy gmail dotty com)
-# Copyright (c) 2012,2013,2014 by Alexpux (alexpux doggy gmail dotty com)
+# This file is part of MinGW-W64(mingw-builds: https://github.com/niXman/mingw-builds) project.
+# Copyright (c) 2011-2015 by niXman (i dotty nixman doggy gmail dotty com)
+#                        ,by Alexpux (alexpux doggy gmail dotty com)
 # All rights reserved.
 #
 # Project: MinGW-W64 ( http://sourceforge.net/projects/mingw-w64/ )
@@ -53,9 +54,10 @@ function func_get_subtargets {
 		gmp
 		mpfr
 		mpc
-		$( [[ $2 == 4.6.? || $2 == 4.7.? ]] && echo ppl )
+		$( [[ $2 == 4.6.? || $2 == 4.7.? || $2 == 4_6-branch || $2 == 4_7-branch ]] && echo ppl )
 		isl
-		cloog
+		$( [[ $1 == clang || $2 == 4* ]] && echo cloog )
+		mingw-w64-download
 		mingw-w64-api
 		mingw-w64-crt
 		$( \
@@ -74,35 +76,22 @@ function func_get_subtargets {
 		local readonly python_version=$2
 	}
 
-	local readonly PYTHON_SUBTARGETS=(
-		libgnurx
-		bzip2
-		termcap
-		libffi
-		expat
-		gdbm
-		tcl
-		tk
-		openssl
-		$([[ $python_version == 3 ]] && echo xz-utils)
-		sqlite
-		ncurses
-		readline
-		python-$python_version
-	)
-    
-    local readonly PERL_SUBTARGETS=(
-        #libgnurx
-		#bzip2
-		#termcap
-		#libffi
-		#expat
-        #gdbm
-		#openssl-citrus
-		#xz-utils
-		#ncurses
-		#readline
-    )
+#	local readonly PYTHON_SUBTARGETS=(
+#		libgnurx
+#		bzip2
+#		termcap
+#		libffi
+#		expat
+#		gdbm
+#		tcl
+#		tk
+#		openssl
+#		$([[ $python_version == 3 ]] && echo xz-utils)
+#		sqlite
+#		ncurses
+#		readline
+#		python-$python_version
+#	)
 
 	local readonly SUBTARGETS_PART2=(
 		mingw-w64-runtime-post
@@ -116,22 +105,20 @@ function func_get_subtargets {
 		mingw-w64-tools-genidl
 		mingw-w64-tools-genpeimg
 		mingw-w64-tools-widl
-        #${PYTHON_SUBTARGETS[@]}
-		${PERL_SUBTARGETS[@]}
-		#gdbinit
-		#gdb
-		#gdb-wrapper
+#		${PYTHON_SUBTARGETS[@]}
+#		gdbinit
+#		gdb
+#		gdb-wrapper
 		make
-        gmake
-        dmake
+		gmake
+		dmake
 		3rdparty-post
 		cleanup
 		licenses
 		build-info
 		#tests
-        #citrus-cleanup
 		$([[ $COMPRESSING_BINS == yes ]] && echo mingw-compress)
-        $([[ $COMPRESSING_BINS == yes ]] && echo citrus-compress)
+		$([[ $COMPRESSING_BINS == yes ]] && echo citrus-compress)
 	)
 
 	case $1 in
@@ -159,7 +146,7 @@ function func_get_subtargets {
 			)
 		;;
 	esac
-	
+
 	echo ${SUBTARGETS[@]}
 }
 

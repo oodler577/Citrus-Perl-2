@@ -3,16 +3,16 @@ use strict;
 use warnings;
 use Cwd;
 
-my $buildver  = '4.9.2';
-my $crtver    = 'v3';
-my $citrusrev = '1.0';
+my $buildver  = '4.9.3';
+my $crtver    = 'v5';
+my $citrusrev = '1.2';
 my $bootstrap = 1;
 
 my ($bits ) = @ARGV;
 
 print_help() unless($bits && $bits =~ /^32|64$/);
 
-my $exceptions = ( $bits eq '32') ? 'sjlj' : 'seh';
+my $exceptions = ( $bits eq '32') ? 'dwarf' : 'seh';
 
 if( $bits eq '32') {
     print_help() unless($exceptions =~ /^sjlj|dwarf$/);
@@ -41,7 +41,7 @@ my @params = (
 );
 
 push (@params, '--bootstrap') if $bootstrap;
-push (@params, '--no-multilib') if $exceptions eq 'sjlj';
+push (@params, '--no-multilib') if $exceptions =~ /sjlj|dwarf/;
 
 my $trunkdir = Cwd::realpath($0);
 $trunkdir =~ s/\/*make-mingw$//;
@@ -55,7 +55,7 @@ sub print_help {
     my $msg = qq(usage : ./makecitrus bits exceptions\n\n);
     $msg .= qq(\tbits can be 32 or 64\n);
     $msg .= qq(\twhen bits = 64, exceptions can be 'seh'  (default) or 'sjlj'\n);
-    $msg .= qq(\twhen bits = 32, exceptions can be 'sjlj' (default) or 'dwarf'\n);
+    $msg .= qq(\twhen bits = 32, exceptions can be 'dwarf' (default) or 'sjlj'\n);
     print STDERR $msg;
     exit(1);
 }
