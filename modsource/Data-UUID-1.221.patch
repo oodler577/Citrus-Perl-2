@@ -1,0 +1,186 @@
+diff -ru Data-UUID-1.221/UUID.h Data-UUID-1.221-patched/UUID.h
+--- Data-UUID-1.221/UUID.h	2014-12-16 00:01:11.000000000 +0000
++++ Data-UUID-1.221-patched/UUID.h	2017-04-04 23:46:11.621724400 +0100
+@@ -44,22 +44,23 @@
+ #include <process.h>
+ #endif
+ 
+-#if !defined _STDIR
+-#    define  _STDIR			"/var/tmp"
+-#endif
++
+ #if !defined _DEFAULT_UMASK
+ #    define  _DEFAULT_UMASK		0007
+ #endif
+ 
+-#define UUID_STATE			".UUID_STATE"
+-#define UUID_NODEID			".UUID_NODEID"
+-#if defined __mingw32__ || (defined _WIN32 && !defined(__cygwin__)) || defined _MSC_VER
+-#define UUID_STATE_NV_STORE		_STDIR"\\"UUID_STATE
+-#define UUID_NODEID_NV_STORE		_STDIR"\\"UUID_NODEID
++#if defined  __mingw32__ || defined _WIN32 || defined _MSC_VER
++#define UUIDMAXIMUMPATH MAX_PATH
++#else
++#if defined __darwin__
++#define UUIDMAXIMUMPATH PATH_MAX
+ #else
+-#define UUID_STATE_NV_STORE		_STDIR"/"UUID_STATE
+-#define UUID_NODEID_NV_STORE		_STDIR"/"UUID_NODEID
++#define UUIDMAXIMUMPATH MAXPATHLEN
+ #endif
++#endif
++
++static char UUID_STATE_NV_STORE[UUIDMAXIMUMPATH];
++static char UUID_NODEID_NV_STORE[UUIDMAXIMUMPATH];
+ 
+ #define UUIDS_PER_TICK 1024
+ #ifdef _MSC_VER
+diff -ru Data-UUID-1.221/UUID.pm Data-UUID-1.221-patched/UUID.pm
+--- Data-UUID-1.221/UUID.pm	2015-08-10 13:36:56.000000000 +0100
++++ Data-UUID-1.221-patched/UUID.pm	2017-04-04 23:48:15.235858500 +0100
+@@ -1,5 +1,56 @@
+ package Data::UUID;
+ 
++#--------CUSTOM AMENDMENTS ------ 
++#
++# a portable version (binary perl dist, PAR::Packer , Citrus)
++# can't have a hard coded path
++
++package Data::UUID::LOADER;
++use strict;
++use File::Spec;
++
++sub _get_citrus_uuid_dir {
++    my $oldmask = umask 0000;
++    my $folder = File::Spec->tmpdir;
++    if($^O =~ /^mswin/i) {
++        $folder .= qq(\\custom_data_uuid);
++    } elsif(($^O =~ /^darwin/i) && ($folder ne '/tmp')) {
++        # recent darwin has user specific temp
++        $folder .= '/custom_data_uuid';
++    } else {
++        # linux && old darwin need username
++        my $usename = (getpwuid($<))[0];
++        $usename ||= 'system_data_uuid';
++        $usename =~ s/[^A-Za-z0-9\_]/-/g;
++        $folder .= '/' . $usename;
++        mkdir($folder, 0777) if(!-d $folder);
++        $folder .= '/custom_data_uuid';
++    }
++    
++    mkdir($folder, 0777) if(!-d $folder);
++    return $folder;
++}
++
++sub _perl_get_nodeid_store {
++    my $gdir = _get_citrus_uuid_dir();
++    $gdir .= '/CUSTOMUUID_NODEID_STORE';
++    $gdir =~ s/\//\\/g if($^O =~ /^MSWin/);
++    chmod(0666, $gdir);
++    return $gdir;
++}
++
++sub _perl_get_state_store {
++    my $gdir = _get_citrus_uuid_dir();
++    $gdir .= '/CUSTOMUUID_STATE_NV_STORE';
++    $gdir =~ s/\//\\/g if($^O =~ /^MSWin/);
++    chmod(0666, $gdir);
++    return $gdir;
++}
++
++#------------END CUSTOM AMENDMENTS
++
++package Data::UUID;
++
+ use strict;
+ 
+ use Carp;
+@@ -15,7 +66,7 @@
+    NameSpace_URL
+    NameSpace_X500
+ );
+-our $VERSION = '1.221';
++our $VERSION = '1.221_001';
+ 
+ bootstrap Data::UUID $VERSION;
+ 
+diff -ru Data-UUID-1.221/UUID.xs Data-UUID-1.221-patched/UUID.xs
+--- Data-UUID-1.221/UUID.xs	2014-12-16 00:01:11.000000000 +0000
++++ Data-UUID-1.221-patched/UUID.xs	2017-04-04 23:46:11.659484000 +0100
+@@ -342,6 +342,67 @@
+    LEAVE;
+ };
+ 
++static void get_state_nv_store() {
++    dSP;
++    int count;
++    int i;
++    char * buffer;
++
++    ENTER;
++    SAVETMPS;
++
++    PUSHMARK(SP);
++
++    count = call_pv("Data::UUID::LOADER::_perl_get_state_store", G_SCALAR|G_NOARGS);
++
++    SPAGAIN;
++
++    if (count != 1)
++        croak("Data::UUID failed in custom build get_state_nv_store");
++
++    buffer = SvPVX(POPs);
++
++    for (i = 0 ; i < strlen(buffer) ; ++i)
++    {
++        UUID_STATE_NV_STORE[i] = (unsigned)buffer[i];
++    }
++
++    PUTBACK;
++    FREETMPS;
++    LEAVE;
++}
++
++static void get_nodeid_nv_store() {
++    dSP;
++    int count;
++    int i;
++    char * buffer;
++
++    ENTER;
++    SAVETMPS;
++
++    PUSHMARK(SP);
++
++    count = call_pv("Data::UUID::LOADER::_perl_get_nodeid_store", G_SCALAR|G_NOARGS);
++
++    SPAGAIN;
++
++    if (count != 1)
++        croak("Data::UUID failed in custom build get_nodeid_nv_store");
++
++    buffer = SvPVX(POPs);
++
++
++    for (i = 0 ; i < strlen(buffer) ; ++i)
++    {
++        UUID_NODEID_NV_STORE[i] = (unsigned)buffer[i];
++    }
++
++    PUTBACK;
++    FREETMPS;
++    LEAVE;
++}
++
+ MODULE = Data::UUID		PACKAGE = Data::UUID		
+ 
+ PROTOTYPES: DISABLE
+@@ -597,6 +658,8 @@
+ 
+ BOOT:
+ {
++  get_nodeid_nv_store();
++  get_state_nv_store();
+   HV *stash = gv_stashpv("Data::UUID", 0);
+   STRLEN len = sizeof(perl_uuid_t);
+ #if DU_THREADSAFE

@@ -1,0 +1,55 @@
+--- OpenGL-0.70/glext_procs.h	2016-10-08 20:11:14.000000000 +0100
++++ OpenGL-0.70-patched/glext_procs.h	2017-04-10 23:48:23.000000000 +0100
+@@ -579,8 +579,10 @@
+ #define GL_VERSION_1_5 1
+ #endif
+ #include <stddef.h>
++#ifndef __glext_types_h_
+ typedef ptrdiff_t GLsizeiptr;
+ typedef ptrdiff_t GLintptr;
++#endif
+ #define GL_BUFFER_SIZE                    0x8764
+ #define GL_BUFFER_USAGE                   0x8765
+ #define GL_QUERY_COUNTER_BITS             0x8864
+@@ -698,7 +700,9 @@
+ #ifndef GL_VERSION_2_0
+ #define GL_VERSION_2_0 1
+ #endif
++#ifndef __glext_types_h_
+ typedef char GLchar;
++#endif
+ #define GL_BLEND_EQUATION_RGB             0x8009
+ #define GL_VERTEX_ATTRIB_ARRAY_ENABLED    0x8622
+ #define GL_VERTEX_ATTRIB_ARRAY_SIZE       0x8623
+@@ -1768,8 +1772,10 @@
+ #include <inttypes.h>
+ #endif
+ #endif
++#ifndef __glext_types_h_
+ typedef uint64_t GLuint64;
+ typedef int64_t GLint64;
++#endif
+ #define GL_CONTEXT_CORE_PROFILE_BIT       0x00000001
+ #define GL_CONTEXT_COMPATIBILITY_PROFILE_BIT 0x00000002
+ #define GL_LINES_ADJACENCY                0x000A
+@@ -5262,7 +5268,9 @@
+ #else
+ typedef unsigned int GLhandleARB;
+ #endif
++#ifndef __glext_types_h_
+ typedef char GLcharARB;
++#endif
+ #define GL_PROGRAM_OBJECT_ARB             0x8B40
+ #define GL_SHADER_OBJECT_ARB              0x8B48
+ #define GL_OBJECT_TYPE_ARB                0x8B4E
+@@ -6089,8 +6097,10 @@
+ #ifndef GL_ARB_vertex_buffer_object
+ #define GL_ARB_vertex_buffer_object 1
+ #endif
++#ifndef __glext_types_h_
+ typedef ptrdiff_t GLsizeiptrARB;
+ typedef ptrdiff_t GLintptrARB;
++#endif
+ #define GL_BUFFER_SIZE_ARB                0x8764
+ #define GL_BUFFER_USAGE_ARB               0x8765
+ #define GL_ARRAY_BUFFER_ARB               0x8892

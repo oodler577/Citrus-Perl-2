@@ -1,0 +1,310 @@
+
+<!-- #define _BUILD_CITRUS_WEBDOC -->
+
+<HTML>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+ <title>Citrus Packages</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#0000CC LINK=#0000CC ALINK=#0000CC>
+<FONT FACE="Arial, Lucida, Helvetica" >
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="createexecutable.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="toolsmenu.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Citrus Packages</H2><p>Citrus Perl now provides bundles of modules as packages that can be installed and updated separately from the main Citrus Perl distribution using the <A HREF="citrusutilities.htm">Citrus Perl Utilities</A> application. Many of the bundles can also be removed.</p>
+<p>In addition to providing a scheme for bundle updates, the packages also allow you to switch the Wx elements of Citrus Perl to and from different versions of wxWidgets on flavours of Citrus Perl where these are supported.</p>
+<p>The package descriptions below list the main modules included in the package. This is not an exhaustive list of modules included. Each package may include many more modules if the listed modules have dependencies not met in either the Perl core or other Citrus Packages.</p><br>
+<hr>
+<h2>Base Building Package</h2>
+<p>This package provides a few base modules necessary for the boot build of Citrus Perl. The package cannot be removed but it can be updated if a later package version is released.</p>
+<p>Main Modules:</p>
+<p><code>
+ExtUtils::CBuilder<br>
+ExtUtils::ParseXS<br>
+Thread::Queue<br>
+threads<br>
+threads::shared<br>
+</code></p>
+<hr>
+<h2>Core Package</h2>
+<p>This package provides additional modules essential for module build installation and maintenance. The package cannot be removed but it can be updated if a later package version is released.</p>
+<p>Main Modules:</p>
+<pre>UNIVERSAL::require
+Class::Accessor
+File::Copy::Recursive
+File::Slurp
+Try::Tiny
+LWP
+Win32::API
+Win32::WinError
+Win32::Registry
+Win32API::Registry
+Win32::TieRegistry
+Win32::ODBC
+Bundle::libwin32
+Win32::Daemon
+Mac::SystemDirectory
+XML::Parser
+ExtUtils::XSpp
+Storable
+Module::Build 
+</pre>
+<hr>
+<h2>Vendor Standard Package</h2>
+<p>This package provides modules installed as standard in the vendor's distributions.</p>
+<p>Main Modules:</p>
+<pre>Locale::Msgfmt
+Getopt::ArgvFile
+Text::Diff
+Text::Patch
+File::chdir
+IPC::Run
+YAML
+Date::Calc
+HTML::Template
+Module::Info
+Class::Inspector
+Task::Weaken
+OpenGL
+XML::Simple
+Win32::Exe
+PAR
+PAR::Dist
+Module::ScanDeps
+IO::String
+PPI
+Module::Extract::Use
+</pre>
+<hr>
+<h2>Citrus Package</h2>
+<p>This package provides modules installed as part of the Citrus Perl applications. It cannot be removed but it can be updated if a later version of the package is released.</p>
+<p>Main Modules:</p>
+<pre>CP
+Citrus::Utils
+Citrus::Dist
+</pre>
+<hr>
+<h2>Citrus Executable Package</h2>
+<p>This package provides the executable applications distributed with Citrus Perl (relocateperl and citrusutils) and the executable stubs that allow end users to create dependent executables.</p>
+<p>Main Modules:</p>
+<pre>Citrus::Exec</pre>
+<hr>
+<h2>Crypto Package</h2>
+<p>This package provides modules useful for cryptography.</p>
+<p>Main Modules:</p>
+<pre>Net::SSLeay
+IO::Socket::SSL
+LWP::Protocol::https
+Crypt::SSLeay
+Crypt::CBC
+Crypt::Blowfish
+Crypt::Rijndael
+</pre>
+<hr>
+<h2>Network Package</h2>
+<p>This package provides modules useful for network communcation.</p>
+<p>Main Modules:</p>
+<pre>Data::UUID
+IO::Socket::INET6
+Net::Daemon
+RPC::PlServer
+Mail::Internet
+MIME::Tools
+Email::Date::Format
+MIME::Types
+MIME::Base64
+MIME::QuotedPrint
+MIME::Lite
+IO::Scalar
+MIME::Parser
+Net::XMPP
+Net::Jabber
+SOAP::Lite
+SOAP::Transport::FTP
+SOAP::Transport::JABBER
+SOAP::Transport::TCP
+IO::Multiplex
+JSON::XS
+</pre>
+<hr>
+<h2>Database Package</h2>
+<p>This package provides modules for DBI and Open Source DBD drivers' It also includes DB_File. The package cannot be removed but it can be updated if a later package version is released.</p>
+<p>Main Modules:</p>
+<pre>Unicode::String
+SQL::Statement
+DBI
+DBD::SQLite
+DBD::mysql
+DBD::Pg
+DBD::CSV
+DB_File
+</pre>
+<hr>
+<h2>Tk Package</h2>
+<p>This package provides modules providing the Perl Tk GUI toolkit.</p>
+<p>Main Modules:</p>
+<pre>Tk
+Text::English
+Tk::ObjScanner
+Tk::ObjEditor
+Tk::Date
+Tk::DateEntry
+Tk::PathEntry
+Tk::ToolBar
+Tk::HistEntry
+Tk::MListbox
+Tk::DirSelect
+Tk::ExecuteCommand
+Tk::FontDialog
+Tk::JBrowseEntry
+Tk::More
+Tk::Pod::Text
+Tk::XMLViewer
+</pre>
+
+<hr>
+<h2>GD Package</h2>
+<p>Collection of modules for GD graphics toolkit.</p>
+<p>Main Modules:</p>
+<pre>GD
+GD::Graph
+GD::SVG
+</pre>
+
+<hr>
+<h2>GD Package</h2>
+<p>Collection of modules for GD graphics toolkit.</p>
+<p>Main Modules:</p>
+<pre>GD
+GD::Graph
+GD::SVG
+</pre>
+
+
+<hr>
+<h2>Wx 2.8.x Stable Release Bundle</h2>
+<p>This is a bundle that will cause installation of all other Wx related packages built against the wxWidgets 2.8.x stable release branch.</p>
+<p>It conflicts with all Wx packages built against the wxWidgets 2.9.x development release branch and will cause those packages to be removed before installation of this bundle.
+<p>Main Modules:</p>
+<pre>(bundle only)</pre>
+
+<hr>
+<h2>wxWidgets 2.8.x Stable Package</h2>
+<p>wxWidgets libraries for the 2.8.x stable release of wxWidgets.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.9.x development release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Alien::wxWidgets</pre>
+
+<hr>
+<h2>Wx Main 2.8.x Stable Package</h2>
+<p>The main Wx module package built against the wxWidgets 2.8.x stable release branch.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.9.x development release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Wx
+Wx::Demo</pre>
+
+<hr>
+<h2>Wx Extras for 2.8.x Stable Package</h2>
+<p>Extra Wx based modules built against the wxWidgets 2.8.x stable release branch.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.9.x development release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Wx::Scintilla
+Wx::TreeListCtrl
+Wx::GLCanvas
+Wx::ActiveX
+Wx::PdfDocument
+Wx::Perl::TreeView
+Wx::Perl::ListView
+Wx::Perl::ListCtrl
+Wx::Perl::FSHandler::LWP
+Wx::Perl::ProcessStream
+</pre>
+
+<hr>
+<h2>Wx 2.9.x Development Release Bundle</h2>
+<p>This is a bundle that will cause installation of all other Wx related packages built against the wxWidgets 2.9.x development release branch.</p>
+<p>It conflicts with all Wx packages built against the wxWidgets 2.8.x stable release branch and will cause those packages to be removed before installation of this bundle.
+<p>Main Modules:</p>
+<pre>(bundle only)</pre>
+
+<hr>
+<h2>wxWidgets 2.9.x Development Package</h2>
+<p>wxWidgets libraries for the 2.9.x development release of wxWidgets.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.8.x stable release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Alien::wxWidgets</pre>
+
+<hr>
+<h2>Wx Main 2.9.x Development Package</h2>
+<p>The main Wx module package built against the wxWidgets 2.9.x development release branch.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.8.x stable release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Wx
+Wx::Demo</pre>
+
+<hr>
+<h2>Wx Extras for 2.9.x Development Package</h2>
+<p>Extra Wx based modules built against the wxWidgets 2.9.x development release branch.</p>
+<p>It conflicts with all packages built against the wxWidgets 2.8.x stable release branch and will cause those packages to be removed before installation of this package.
+<p>Main Modules:</p>
+<pre>Wx::Scintilla
+Wx::TreeListCtrl
+Wx::GLCanvas
+Wx::ActiveX
+Wx::PdfDocument
+Wx::Perl::TreeView
+Wx::Perl::ListView
+Wx::Perl::ListCtrl
+Wx::Perl::FSHandler::LWP
+Wx::Perl::ProcessStream
+</pre>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</FONT>
+<br>
+<p>
+<br>
+<hr>
+<br>
+<center>
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="createexecutable.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="toolsmenu.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</center>
+
+<HR>
+<br>
+<center><FONT FACE="Arial, Lucida, Helvetica" size="2" color="#000080">Citrus Utilities Copyright &#169; 2012 Mark Dootson</font></center>
+</BODY></HTML>

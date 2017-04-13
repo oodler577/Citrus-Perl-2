@@ -1,0 +1,94 @@
+
+<!-- #define _BUILD_CITRUS_WEBDOC -->
+
+<HTML>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+ <title>Create Distribution</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#0000CC LINK=#0000CC ALINK=#0000CC>
+<FONT FACE="Arial, Lucida, Helvetica" >
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="manageinstallation.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="createexecutable.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Create Distribution</H2><p>Citrus Perl allows you to create your own distribtion of Perl. Typically you might  install several extra CPAN modules and perhaps create some <A HREF="createexecutable.htm">custom executables</A>.</p>
+<p>You can rename the distribution and include a custom installscript that runs after the standard relocation process. You might use this to set up desktop items for the end user.</p>
+<p><IMG SRC="distribution.png" BORDER="0"></p>
+<p>&nbsp;</p>
+<p><DT><b>Distribution Name</b></DT></p>
+<p>
+<dd>This will replace 'Citrus Perl' in your distribution. Specifically you may use Letters, numbers and spaces in the distribution name. If you specified 'My Custom Perl', then 'My Custom Perl' would be used to replace 'Citrus Perl' in dialogs and the 'Citrus Perl Utilities' application. The top level folder for your distribution is always 'perl'. This can be changed by the end user after extraction and before relocation of the distribution.
+</dd>
+</p>
+<p>
+<DD>Please name your distributions something other than Citrus Perl. If they are named 'Citrus Perl' then end users may be confused about the origin of your distribution.</DD>
+</p>
+
+<p><DT><b>Release Number</b></DT></p>
+<p>
+<DD>This is used when creating the distribution archive and allows you to identify the distribution release in both the archive name and via <code>Citrus::ReleaseNumber()</code></DD>
+</p>
+
+<p><DT><b>Distribution Type</b></DT></p>
+<p>
+<DD>You can produce a distribution packaged either as an archive (zip or tar.gz depending on your platform) or as an old style self extracting executable as used with previous releases of Citrus Perl. You can produce both if you wish.</code></DD>
+</p>
+
+<p><DT><b>Non GUI Distribution</b></DT></p>
+<p>
+<DD>You can produce a distribution without any GUI components by checking this option. Note that because the Citrus Perl Utilities application will not be included end users will not be able to use your distribution to create new distributions of their own.</code></DD>
+</p>
+
+<p><DT><b>Utils Splash Logo</b></DT></p>
+<p>
+<DD>If you don't like the standard splash screen png for the Citrus Utilities Application, you can select your own here.</DD>
+</p>
+
+<p><DT><b>Custom Install Script</b></DT></p>
+<p>
+<DD>You can optionally provide a custom install script. This script will be run at installation time using the installed Perl executable after relocation has taken place so the script will see a standard Perl installation. If the script exits with a none zero value, the installation will report failure. The script is extracted for installation as <code>../pathtoperl/bin/custominstallscript.pl</code> it is deleted on successfull completion but is is not deleted if the script fails.</DD>
+</p>
+
+<p><DT><b>Create Distribution</b></DT></p>
+<p>
+<DD>When you use the 'Create Disribution' an archive distribtion will be created in <code>../pathtoperl/distribution</code>. You may use and install this exactly as you would Citrus Perl. This is the method used to create the Citrus Perl distributions.</DD>
+</p>
+<p>
+<DD>The process may take some time depending on your system and load.</DD>
+</p></FONT>
+<br>
+<p>
+<br>
+<hr>
+<br>
+<center>
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="manageinstallation.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="createexecutable.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</center>
+
+<HR>
+<br>
+<center><FONT FACE="Arial, Lucida, Helvetica" size="2" color="#000080">Citrus Utilities Copyright &#169; 2012 Mark Dootson</font></center>
+</BODY></HTML>
