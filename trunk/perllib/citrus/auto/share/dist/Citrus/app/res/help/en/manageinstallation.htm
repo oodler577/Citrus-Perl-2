@@ -1,0 +1,172 @@
+
+<!-- #define _BUILD_CITRUS_WEBDOC -->
+
+<HTML>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+ <title>Manage Installation</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#0000CC LINK=#0000CC ALINK=#0000CC>
+<FONT FACE="Arial, Lucida, Helvetica" >
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="citrusutilities.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="createdistribution.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Manage Installation</H2><p>You can manage your installation of Citrus Perl from the "Manage Installation" tab in Citrus Perl Utilities.</p>
+<p><IMG SRC="manage.png" BORDER="0"></p>
+<p>&nbsp;</p>
+<hr>
+<h3>Information</h3>
+<p><DT><b>Distribution</b></DT></p>
+<p>
+<dd>This is for information only and provides the name of this distribution.</i>. 
+</dd>
+</p>
+
+<p><DT><b>Version</b></DT></p>
+<p>
+<DD>This is for information only and provides the version of this Citrus Perl installation. The version string is created as <code>5.PPRRR</code> where "5.PP" is the Perl version (5.14, 5.16 etc)and "RRR" is the internal Citrus release number ( 003, 004 etc.).</DD>
+</p>
+
+<p><DT><b>Perl</b></DT></p>
+<p>
+<DD>This is for information only and provides the version of Perl installed (e.g. 5.16.1).</DD>
+</p>
+
+<hr>
+<h3>Installation and Maintenance</h3>
+<!--
+<p><DT><b>Status</b></DT></p>
+<p>
+<DD>The status of the installation can be either "<code><font color="#008000">PERL INSTALLATION OK</font></code>" or "<code><font color="#C00000">PERL NOT RELOCATED</font></code>"</DD></p>
+<p>
+<DD>The first time you run Citrus Perl Utilities you must Relocate the installation using the '<b>Install</b>' button.</DD>
+</p>
+-->
+
+<p><DT><b>MinGW GCC</b></DT></p>
+<p>
+<DD>On MS Windows you must provide an installation of gcc if you wish to build XS modules. Until you have installed a version  of gcc, the MinGW GCC control will display "<code><font color="#C00000">NO GCC INSTALLED.</font></code>"</DD></p>
+<p>
+<DD>You can download an appropriate version of gcc or point to an existing installation by using the '<b>Set GCC</b>' button. It is advisable to only use a version of MinGW gcc compatible with the version used to create the Perl distribution. You can ensure this by only using the MinGW intsllations provided via the download option of Set GCC</DD>
+</p>
+<p>
+<DD>The gcc distributions used with Citrus Perl are also available directly from http://perlmingw.sf.net where you will find full source and a build environment. Using the download option with the Set GCC button simply ensures you only download a compatible version from http://perlmingw.sf.net</DD>
+</p>
+<p><DT><b>SDK</b></DT></p>
+<p>
+<DD>On MacOSX with the release of Xcode 4.3 and later the location of the build SDKs has moved. Citrus Perl needs to be updated to point at the appropriate SDK. When you Relocate Citrus Perl  the installation is updated to point at the correct SDK. However, if you subsequently update Xcode and the location of the SDKs changes, building XS modules will no longer work. The '<b>Reset SDK</b> button will update Perl to point at the currently installed SDK, wherever that is. Clicking the 'Reset SDK' button at any time should have no adverse effects.</DD>
+</p>
+
+<hr>
+<h3>Package Management</h3>
+<DL>
+<p>
+<DD>The Perl modules provided with Citrus Perl are grouped into several bundles or '<i>Packages</i>'. This allows updates to the individual packages to be made without requiring a re-release of the entire Citrus distribution. It also allows you to select a version of wxWidgets choosing between the stable 2.8 branch and the development 2.9 branch.</DD>
+</p>
+<p>
+<DD>There is more information on the Package groups used by Citrus Perl on the <A HREF="citruspackages.htm">Citrus Packages</A> page.</DD>
+</p>
+
+
+<p><DT><b>Catalog Timestamp</b></DT></p>
+<p>
+<DD>A downloaded package catalog contains a timestamp that is used to identify its version. This timestamp is updated each time you download the update catalog.
+</dd>
+</p>
+
+<p><DT><b>Last Catolog Refresh</b></DT></p>
+<p>
+<DD>This contains the time that you last refreshed the package catalog.
+</dd>
+</p>
+
+<p><DT>
+<TABLE BORDER="0" CELLSPACING="5" CELLPADDING="0" WIDTH="100%">
+<TR>
+<TD ALIGN="LEFT" VALIGN="TOP" WIDTH="40"><IMG SRC="refreshbutton.png" BORDER="0"></TD>
+<TD ALIGN="LEFT" VALIGN="MIDDLE"><b>Refresh Package Catalog</b></TD>
+</TR>
+</TABLE>
+</DT></p>
+<p>
+<DD>Use this button to refresh the package catalog. Any available updates to packages will appear in the List Box. The List Box will display both installed and available packages.</DD>
+</p>
+
+<p><DT>
+<TABLE BORDER="0" CELLSPACING="5" CELLPADDING="0" WIDTH="100%">
+<TR>
+<TD ALIGN="LEFT" VALIGN="TOP" WIDTH="40"><IMG SRC="plusbutton.png" BORDER="0"></TD>
+<TD ALIGN="LEFT" VALIGN="MIDDLE"><b>Install Selected Package</b></TD>
+</TR>
+</TABLE>
+</DT></p>
+<p>
+<DD>If the package you have selected in the List Box is not installed, you may install it using this button.</DD>
+</p>
+
+<p><DT>
+<TABLE BORDER="0" CELLSPACING="5" CELLPADDING="0" WIDTH="100%">
+<TR>
+<TD ALIGN="LEFT" VALIGN="TOP" WIDTH="40"><IMG SRC="reinsbutton.png" BORDER="0"></TD>
+<TD ALIGN="LEFT" VALIGN="MIDDLE"><b>Reinstall Selected Package</b></TD>
+</TR>
+</TABLE>
+</DT></p>
+<p>
+<DD>Some packages cannot be removed because doing so would break the basic operation of Citrus Perl. If the package you have selected in the list box cannot be removed, it may always be re-installed using this button.</DD>
+</p>
+
+<p><DT>
+<TABLE BORDER="0" CELLSPACING="5" CELLPADDING="0" WIDTH="100%">
+<TR>
+<TD ALIGN="LEFT" VALIGN="TOP" WIDTH="40"><IMG SRC="removebutton.png" BORDER="0"></TD>
+<TD ALIGN="LEFT" VALIGN="MIDDLE"><b>Remove Selected Package</b></TD>
+</TR>
+</TABLE>
+</DT></p>
+<p>
+<DD>If the package you have selected in the List Box can be removed, you can remove it using this button.</DD>
+</p>
+
+</DL>
+
+
+
+
+</FONT>
+<br>
+<p>
+<br>
+<hr>
+<br>
+<center>
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="citrusutilities.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="createdistribution.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</center>
+
+<HR>
+<br>
+<center><FONT FACE="Arial, Lucida, Helvetica" size="2" color="#000080">Citrus Utilities Copyright &#169; 2012 Mark Dootson</font></center>
+</BODY></HTML>

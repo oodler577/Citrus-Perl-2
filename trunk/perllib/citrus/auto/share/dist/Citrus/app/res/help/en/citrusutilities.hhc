@@ -1,0 +1,56 @@
+<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML//EN">
+<HTML>
+<HEAD>
+<meta name="GENERATOR" content="HelpBlocks">
+<!-- Sitemap 1.0 -->
+</HEAD><BODY>
+<OBJECT type="text/site properties">
+</OBJECT>
+<UL>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Installing Citrus Perl">
+      <param name="Local" value="installingcitrusperl.htm">
+      <param name="ID" value=1000>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Manage Installation">
+      <param name="Local" value="manageinstallation.htm">
+      <param name="ID" value=1002>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Create Distribution">
+      <param name="Local" value="createdistribution.htm">
+      <param name="ID" value=1003>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Create Executable">
+      <param name="Local" value="createexecutable.htm">
+      <param name="ID" value=1004>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Citrus Packages">
+      <param name="Local" value="citruspackages.htm">
+      <param name="ID" value=1005>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Tools Menu">
+      <param name="Local" value="toolsmenu.htm">
+      <param name="ID" value=1006>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Citrus Perl">
+      <param name="Local" value="citrusperl.htm">
+      <param name="ID" value=1007>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="Support">
+      <param name="Local" value="support.htm">
+      <param name="ID" value=1008>
+      </OBJECT>
+  <LI><OBJECT type="text/sitemap">
+      <param name="Name" value="License">
+      <param name="Local" value="license.htm">
+      <param name="ID" value=1009>
+      </OBJECT>
+</UL>
+</BODY></HTML>
