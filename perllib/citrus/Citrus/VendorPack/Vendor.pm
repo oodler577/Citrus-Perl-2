@@ -63,7 +63,6 @@ sub new {
         PAR
         Module::ScanDeps
         IO::String
-        PPI
         Module::Extract::Use
         PerlIO::gzip
         DateTime
