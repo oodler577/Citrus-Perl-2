@@ -1,0 +1,57 @@
+diff -ru Net-SSLeay-1.81/inc/Module/Install/PRIVATE/Net/SSLeay.pm Net-SSLeay-1.81-patched/inc/Module/Install/PRIVATE/Net/SSLeay.pm
+--- Net-SSLeay-1.81/inc/Module/Install/PRIVATE/Net/SSLeay.pm	2017-01-08 03:34:51.000000000 +0000
++++ Net-SSLeay-1.81-patched/inc/Module/Install/PRIVATE/Net/SSLeay.pm	2017-04-05 00:20:43.750297600 +0100
+@@ -46,15 +46,7 @@
+         LIBS => join(' ', (map {"-L$_"} @{$opts->{lib_paths}}), (map {"-l$_"} @{$opts->{lib_links}})),
+     );
+ 
+-    if ( $self->prompt(
+-            "Do you want to run external tests?\n".
+-            "These tests *will* *fail* if you do not have network connectivity.",
+-            'n',
+-    ) =~ /^y/i ) {
+-        $self->tests('t/*/*.t t/*/*/*.t');
+-    } else {
+-        $self->tests('t/local/*.t t/handle/local/*.t');
+-    }
++    $self->tests('t/local/*.t t/handle/local/*.t');
+ }
+ 
+ sub ssleay_get_build_opts {
+@@ -79,35 +71,7 @@
+ EOM
+ 
+     if ($^O eq 'MSWin32') {
+-        print "*** RSAREF build on Windows not supported out of box" if $rsaref;
+-        if ($win_link_statically) {
+-            # Link to static libs
+-            push @{ $opts->{lib_paths} }, "$prefix/lib/VC/static" if -d "$prefix/lib/VC/static";
+-        }
+-        else {
+-            push @{ $opts->{lib_paths} }, "$prefix/lib/VC" if -d "$prefix/lib/VC";
+-        }
+-
+-        my $found = 0;
+-        my @pairs = ();
+-        # Library names depend on the compiler
+-        @pairs = (['eay32','ssl32'],['crypto.dll','ssl.dll'],['crypto','ssl']) if $Config{cc} =~ /gcc/;
+-        @pairs = (['libeay32','ssleay32'],['libeay32MD','ssleay32MD'],['libeay32MT','ssleay32MT']) if $Config{cc} =~ /cl/;
+-        for my $dir (@{$opts->{lib_paths}}) {
+-          for my $p (@pairs) {
+-            $found = 1 if ($Config{cc} =~ /gcc/ && -f "$dir/lib$p->[0].a" && -f "$dir/lib$p->[1].a");
+-            $found = 1 if ($Config{cc} =~ /cl/ && -f "$dir/$p->[0].lib" && -f "$dir/p->[1].lib");
+-            if ($found) {
+-              $opts->{lib_links} = [$p->[0], $p->[1], 'crypt32']; # Some systems need this system lib crypt32 too
+-              $opts->{lib_paths} = [$dir];
+-              last;
+-            }
+-          }
+-        }
+-        if (!$found) {
+-          #fallback to the old behaviour
+-          push @{ $opts->{lib_links} }, qw( libeay32MD ssleay32MD libeay32 ssleay32 libssl32 crypt32);
+-        }
++        push @{ $opts->{lib_links} }, qw( ssl crypto z crypt32 );
+     }
+     elsif ($^O eq 'VMS') {
+         if (-r 'sslroot:[000000]openssl.cnf') {      # openssl.org source install

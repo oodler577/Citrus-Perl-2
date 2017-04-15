@@ -1,0 +1,32 @@
+[OPTIONS]
+Compatibility=1.1
+Full-text search=Yes
+Contents file=citrusutilities.hhc
+Compiled file=citrusutilities.chm
+Default Window=Help
+Default topic=contents.htm
+Charset=utf-8
+Index file=citrusutilities.hhk
+Title=Citrus Utilities
+
+[WINDOWS]
+Help=,"citrusutilities.hhc","citrusutilities.hhk","contents.htm",,,,,,0x2420,,0x380e,,,,,0,,,
+
+[FILES]
+installingcitrusperl.htm
+citrusutilities.htm
+manageinstallation.htm
+createdistribution.htm
+createexecutable.htm
+citruspackages.htm
+toolsmenu.htm
+citrusperl.htm
+support.htm
+license.htm
+contents.htm
+
+[ALIAS]
+#include "citrusutilities_alias.h"
+
+[MAP]
+#include "citrusutilities_ids.h"

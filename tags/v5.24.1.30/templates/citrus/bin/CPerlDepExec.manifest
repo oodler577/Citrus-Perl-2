@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<assembly xmlns="urn:schemas-microsoft-com:asm.v1" manifestVersion="1.0">
+    <noInheritable></noInheritable>
+    <assemblyIdentity type="win32" name="CPerlDepExec" version="1.0.0.0" processorArchitecture="REPLACEARCHITECTURE" ></assemblyIdentity>
+    <file name="libwinpthread-1.dll"></file>
+    <file name="libstdc++-6.dll"></file>
+    <file name="REPLACEGCCDLL"></file>
+    <file name="REPLACEPERLDLL"></file>
+</assembly>

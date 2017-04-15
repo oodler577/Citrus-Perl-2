@@ -1,0 +1,125 @@
+
+<!-- #define _BUILD_CITRUS_WEBDOC -->
+
+<HTML>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+ <title>Installing Citrus Perl</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#0000CC LINK=#0000CC ALINK=#0000CC>
+<FONT FACE="Arial, Lucida, Helvetica" >
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+
+<A HREF="citrusutilities.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Installing Citrus Perl</H2><p>Citrus Perl is provided as a tar.gz archive for Linux and MacOSX and as a zip archive for MS Windows.</p>
+
+<p>Once you have downloaded your desired version of Citrus Perl from the <A HREF="http://sourceforge.net/projects/citrusperl/files/">Download Site</A> you are ready for the simple installation procedure.</p>
+
+<p>Extract the downloaded archive to your desired install location. The archive contains a top level directory called '<i>perl</i>'. Do not install to a path containing spaces. Citrus Perl does not support this.</p>
+
+<hr>
+<h2>MS Windows</h2>
+
+<p>You may change the name of the default top level folder '<i>perl</i>' to anything you wish provided you do so before relocating the Perl distribution or running any of the executables in the Perl distribution. Once any of the executables have run, the distrubution will have been relocation to its new fixed location.</p>
+
+<p> to relocate Perl you may run the relocate executable directly:<br><br>
+<code> ..\<i>perl</i>\bin\relocateperl</code><br><br>
+or you may run the Citrus Utilities application:<br><br>
+<code> ..\<i>perl</i>\bin\citrusutils</code>
+</p>
+<p>Citrus Perl will also auto relocate if any Perl binary is run. For example:<br><br>
+<code> ..\<i>perl</i>\bin\perl -V</code><br><br>
+will cause the distribution to be relocated.</p>
+<p>Once the distribution is relocated, running the batch file at:<br><br>
+<code> ..\<i>perl</i>\bin\citrusterm </code><br><br>
+will open a command prompt window set up for this installation of Citrus Perl.</p>
+<p>You can change from the default install of wxWidgets for your Citrus Perl flavour to the alternative (if available) using the <A HREF="citrusutilities.htm">Citrus Perl Utilities</A> application.</p>
+
+<hr>
+<h2>Linux</h2>
+
+<p>You may change the name of the default top level folder '<i>perl</i>' to anything you wish provided you do so before relocating the Perl distribution or running any of the executables in the Perl distribution. Once any of the executables run, the distribution will relocate to its new fixed location.</p>
+
+<p> to relocate Perl you may run the relocate executable directly:<br><br>
+<code> ../<i>perl</i>/bin/relocateperl</code><br><br>
+or you may run the Citrus Utilities application:<br><br>
+<code> ../<i>perl</i>/bin/citrusutils</code>
+</p>
+<p>Citrus Perl will also auto relocate if any Perl binary is run. For example:<br><br>
+<code> ../<i>perl</i>/bin/perl -V</code><br><br>
+will cause the distribution to be relocated.</p>
+<p>Once the distribution is relocated, you can set your environment to use this distribution by importing the file at <code> ../<i>perl</i>/bin/citrusvars.sh</code> into your terminal session. For example:<br><br>
+<code><b>&lt;&nbsp;myprompt:&nbsp;&gt;&nbsp;.</b>&nbsp;&nbsp;<i>perl</i>/bin/citrusvars.sh</code></p>
+
+<p>will open a command prompt window set up for this installation of Citrus Perl.</p>
+<p>You can change from the default install of wxWidgets for your Citrus Perl flavour to the alternative (if available) using the <A HREF="citrusutilities.htm">Citrus Perl Utilities</A> application.</p>
+<br>
+<p><b><i>Setup for wxWidgets and OpenGL</i></b></p>
+<p>wxWidgets and OpenGL rely on some runtime packages being present on your system. For the Wx::Demo and OpenGL alone you will require the freeglut libraries on your system.</p>
+<p>For yum / rpm based systems run:</p>
+<p><code>yum install freeglut</code></p>
+<p>For apt based systems run:</p>
+<p><code>apt-get install freeglut3</code></p>
+<p>If you are running the ubuntults flavour with the latest wxWidgets features you will also need the libwebkitgtk runtime installed.</p>
+<p>For yum / rpm based systems run:</p>
+<p><code>yum install webkitgtk</code></p>
+<p>For apt based systems run:</p>
+<p><code>apt-get install libwebkitgtk-1.0</code></p>
+<p><i>Note: The actual package names may differ slightly on your system. The above names are for Fedora 17 and Ubuntu LTS 12.04.</i></p>
+
+<hr>
+<h2>Mac OS X</h2>
+
+<p>You may change the name of the default top level folder '<i>perl</i>' to anything you wish provided you do so before relocating the Perl distribution or running any of the executables in the Perl distribution. Once any of the executables run, the distribution will relocate to its new fixed location.</p>
+
+<p> to relocate Perl you may run the relocate executable directly:<br><br>
+<code> ../<i>perl</i>/bin/relocateperl</code><br><br>
+or you may run the Citrus Utilities application:<br><br>
+<code> "../<i>perl</i>/bin/Citrus Perl Utilities.app"</code>
+</p>
+<p>Citrus Perl will also auto relocate if any Perl binary is run. For example:<br><br>
+<code> ../<i>perl</i>/bin/perl -V</code><br><br>
+will cause the distribution to be relocated.</p>
+<p>Once the distribution is relocated, you can set your environment to use this distribution by importing the file at <code> ../<i>perl</i>/bin/citrusvars.sh</code> into your terminal session. For example:<br><br>
+<code><b>&lt;&nbsp;myprompt:&nbsp;&gt;&nbsp;.</b>&nbsp;&nbsp;<i>perl</i>/bin/citrusvars.sh</code></p>
+
+<p>will open a command prompt window set up for this installation of Citrus Perl.</p>
+<p>You can change from the default install of wxWidgets for your Citrus Perl flavour to the alternative (if available) using the <A HREF="citrusutilities.htm">Citrus Perl Utilities</A> application.</p>
+
+
+
+</FONT>
+<br>
+<p>
+<br>
+<hr>
+<br>
+<center>
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+
+<A HREF="citrusutilities.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</center>
+
+<HR>
+<br>
+<center><FONT FACE="Arial, Lucida, Helvetica" size="2" color="#000080">Citrus Utilities Copyright &#169; 2012 Mark Dootson</font></center>
+</BODY></HTML>

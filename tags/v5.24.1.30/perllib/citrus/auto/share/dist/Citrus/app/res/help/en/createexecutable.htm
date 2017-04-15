@@ -1,0 +1,181 @@
+
+<!-- #define _BUILD_CITRUS_WEBDOC -->
+
+<HTML>
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=iso-8859-1">
+ <title>Create Executable</title></head>
+
+<BODY TOPMARGIN=4 BGCOLOR=#FFFFFF TEXT=#000000 VLINK=#0000CC LINK=#0000CC ALINK=#0000CC>
+<FONT FACE="Arial, Lucida, Helvetica" >
+
+<TABLE WIDTH="100%" ALIGN=CENTER CELLPADDING=1 CELLSPACING=0>
+<TR>
+<TD WIDTH="100%" ALIGN=CENTER>
+
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="createdistribution.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="citruspackages.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</TD>
+</TR>
+<TR>
+<TD COLSPAN=2 HEIGHT=2 BGCOLOR="#C0C0C0">
+</TD>
+</TR>
+</TABLE>
+
+<H2>Create Executable</H2><h3>Overview</h3>
+
+<p>
+<dd>Citrus Perl allows you to create dependent executables that may be created in either <code>../pathtoperl/bin</code> or <code>../pathtoperl/apps.</code> 
+</dd>
+</p>
+<p>
+<dd>Typically you might do this so that you can wrap your script as a gui executable on Windows or as a MacOSX application bundle. You might use Citrus Perl as the basis for distributing your applications as a single installable archive. 
+</dd>
+</p>
+<p>
+<dd>The source code for the executables is included at <code>../pathtoperl/citrus/src</code> and you might like to take a look at the source for this utilities application in <code>../pathtoperl/vendor/CP</code> and <code>../pathtoperl/vendor/Citrus</code>.
+</dd>
+</p>
+<p>
+<dd>Provided you do not use the <i>Enable execution before Perl is relocated</i> or <i>Place in Bin Folder</i> options (see below) once Citrus Perl has been relocated, you can move your own executables anywhere on storage available to the current machine by using the following practices:
+</dd>
+</p>
+
+<p><DT><b>MS Windows</b></DT></p>
+<p>
+<DD>In addition to the executable you must copy the entire contents of the CPerlDepExec folder and the appropriate scripts/execname.xpl maintaining the same relative paths at the new location.</DD>
+</p>
+
+<p><DT><b>Linux</b></DT></p>
+<p>
+<DD>In addition to the executable you must copy the appropriate scripts/execname.xpl maintaining the same relative paths at the new location.</DD>
+</p>
+
+<p><DT><b>MacOSX</b></DT></p>
+<p>
+<DD>For executables not packaged as a MacOSX .app, you must copy the appropriate scripts/execname.xpl maintaining the same relative paths at the new location. For a MacOSX .app bundle, just copy the entire bundle.</DD>
+</p>
+
+<p><DT><b>Tip</b></DT></p>
+<p>
+<DD>Resources used by your script must of course be located within the Perl tree or they will not be packaged when you create a new distribution. The location <code>../site/lib/auto/share/dist/somename</code> is recommended. Within your script you can hard code the absolute path to these resources. The path will be changed when your distribution is relocated. Alternatively the function <code>Citrus::RootPath()</code> will always return the root path of your relocated Perl so you may also code paths relative to this root path.</DD>
+</p>
+<p>&nbsp;</p>
+<p><IMG SRC="exec.png" BORDER="0"></p><p>&nbsp;</p>
+<h3>Options</h3></p><p>&nbsp;</p>
+<p><DT><b>Application Name</b></DT></p>
+<p>
+<DD>The application name is used on MacOSX and Windows for different purposes. It may contain letters, numbers and spaces.</DD>
+</p>
+<p>
+<DD>On MacOSX, if creating a .app bundle, the application name is used to create application info available in Finder and to name the bundle itself.</DD>
+</p>
+<p>
+<DD>On MS Windows the Application name is used in the application manifest. Spaces are replaced with periods for use in the assembly name member whilst the application name is used unchanged in the assembly description member.</DD>
+</p>
+
+<p><DT><b>Executable Name</b></DT></p>
+<p>
+<DD>On all platforms the executable name gives the actual executable file name. On MS Windows if the name does not end in '.exe' the Utilities Application will add it for you.</DD>
+</p>
+
+<p><DT><b>Source Script</b></DT></p>
+<p>
+<DD>Provide the path to a script to run from the executable. A copy of the script will be placed in <code>../pathtoperl/apps/scripts/scriptname.xpl</code> or for a MacOSX bundle at <code>../Bundle Name.app/Contents/Resources/scriptname.xpl</code></DD>
+</p>
+<p>
+<DD>The script will be named after the executable. So, an exec named myprogexec.exe would have a script named myprogexec.xpl</DD>
+</p>
+
+<p><DT><b>Icon File</b></DT></p>
+<p>
+<DD>For MS Windows executables and MacOSX .app bundles you can add an inconfile of the type '.ico' or '.icns' depending on platform.</DD>
+</p>
+
+<p><DT><b>GUI Executable</b></DT></p>
+<p>
+<DD>For Windows this option makes the executable sub system 'Windows' so the executable will run without a visible console.</DD>
+</p>
+<p>
+<DD>For MacOSX this option causes the executable to call 'SetFrontProcess' and bring any application window to the foreground. You almost certainly want it for a GUI application wrapped as a .app bundle.</DD>
+</p>
+
+<p><DT><b>Clear Perl Environment Variables</b></DT></p>
+<p>
+<DD>You can cause all Perl related environment variables to be removed before your Perl code executes by checking this option. For example any values for PERL5LIB or PERL5OPT will be deleted from the environment.</DD>
+</p>
+
+<p><DT><b>Allow Perl Interpreter Arguments</b></DT></p>
+<p>
+<DD>Normally, the executable wrapper does not recognise arguments to the Perl Interpreter but passes all arguments to the script in @ARGV. By checking this option you allow use of Perl Interpreter arguments by using the special argument list separator <code>'--'</code>. If you want to pass interpreter arguments you must use <code>'--'</code></DD>
+</p>
+
+<p>
+<DD>For example:</DD>
+</p>
+<p>
+<DD><code>myexec -w -- -d --hello</code></DD>
+<DD><i>-w is passed to the interpreter, -d and --hello are passed to script.</i></DD>
+</p>
+<p>
+<DD><code>myexec -w -d --hello --</code></DD>
+<DD><i>ALL params are passed to the interpreter. @ARGV is empty.</i></DD>
+</p>
+<p>
+<DD><code>myexec -w -d --hello </code></DD>
+<DD><i>NO params are passed to the interpreter. All arguments are in @ARGV.</i></DD>
+</p>
+
+
+<p><DT><b>Require Administrator</b></DT></p>
+<p>
+<DD>On MS Windows this will set the application manifest so that the executable will request administrative privileges before it can execute.</DD>
+</p>
+
+<p><DT><b>Place Executable in bin folder</b></DT></p>
+<p>
+<DD>By default, executables are placed in <code>../pathtoperl/apps</code>. Check this option to place the executable in <code>../pathtoperl/bin</code>.</DD>
+</p>
+
+<p><DT><b>Enable execution before Perl is relocated.</b></DT></p>
+<p>
+<DD>This is a special option that allows an executable to run before Perl has been relocated. This is the method used by the Citrus Utilities Application that allows it to run the install and relocation. Do not use this option unless you actually need to run before Perl is relocated. Perhaps your own custom install utility. An executable created with this option cannot be moved elsewhere.
+</DD>
+</p>
+
+<p><DT><b>Bundle as MacOSX App</b></DT></p>
+<p>
+<DD>On MacOSX you can choose to bundle a GUI app as a '.app' bundle. This allows you to associate icns (icon) files with the executable and provide a Mac friendly clickable app name and icon in Finder.</DD>
+</p>
+
+<p><DT><b>Overwrite Existing Executable</b></DT></p>
+<p>
+<DD>By default the application will not overwrite an existing executable with the same name. Click this option to force overwrite.</DD>
+</p>
+
+</FONT>
+<br>
+<p>
+<br>
+<hr>
+<br>
+<center>
+<A HREF="contents.htm"><img align=center src="home.png" BORDER=0 ALT="Contents"></A>
+
+
+
+<A HREF="createdistribution.htm"><img align=center src="back.png" BORDER=0 ALT="Previous"></A>
+
+<A HREF="citruspackages.htm"><img align=center src="forward.png" BORDER=0 ALT="Next"></A>
+</center>
+
+<HR>
+<br>
+<center><FONT FACE="Arial, Lucida, Helvetica" size="2" color="#000080">Citrus Utilities Copyright &#169; 2012 Mark Dootson</font></center>
+</BODY></HTML>

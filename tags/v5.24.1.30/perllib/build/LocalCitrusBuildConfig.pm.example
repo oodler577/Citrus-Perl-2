@@ -1,0 +1,67 @@
+#########################################################################################
+# Package       LocalCitrusBuildConfig
+# Description:  Configuration Local to this machine
+# Licence:      This program is free software; you can redistribute it 
+#               and/or modify it under the same terms as Perl itself
+#########################################################################################
+
+package LocalCitrusBuildConfig;
+
+#########################################################################################
+use strict;
+use warnings;
+use Citrus;
+
+# you could always just not bother testing DBD::mysql
+sub do_dbd_mysql_tests { 1; };
+
+# params needed for DBD::mysql tests
+sub get_mysql_test_var {
+    my($class, $varname ) = @_;
+    
+    my $config = {
+        testhost     => 'your.host.net',
+        testuser     => 'youruser',
+        testport     => '3306',
+        testpassword => 'yourpassword',
+        testdb       => 'citrustest',
+    };
+    
+    if(exists($config->{$varname})) {
+        return $config->{$varname};
+    } else {
+        die qq(requested var $varname does not exist);
+    }
+}
+
+# you could just not bother with DBD::Pg tests
+
+sub do_dbd_pg_tests { 1; };
+
+# params needed for DBD::Pg tests
+
+sub get_pg_test_var {
+    my($class, $varname ) = @_;
+    
+    # no SSL for Pg on windows x86
+    my $dbi_dsn = 'dbi:Pg:dbname=postgres;host=your.host.net;port=5432;sslmode=require;';
+    if( Citrus::CitrusOS() eq 'msw' &&  Citrus::Architecture() eq 'x86' ) {
+        # no SSL at present on MSWin x86 :-(
+        $dbi_dsn = 'dbi:Pg:dbname=postgres;host=your.host.net;port=5432;';
+    }
+    
+    my $config = {
+        'DBI_DSN'   => $dbi_dsn,
+        'DBI_USER'  => 'your user',
+        'DBI_PASS'  => 'yourpassword',
+    };
+    
+    if(exists($config->{$varname})) {
+        return $config->{$varname};
+    } else {
+        die qq(requested var $varname does not exist);
+    }
+}
+
+
+1;

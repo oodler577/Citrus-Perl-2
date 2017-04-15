@@ -1,0 +1,12 @@
+
+
+pacman -Sy
+pacman -S --needed filesystem msys2-runtime bash libreadline libiconv libarchive libgpgme libcurl pacman ncurses libintl
+
+exit
+runautoconf.bat
+restart
+
+pacman -Su
+pacman -S --needed p7zip autoconf automake bison git libtool make patch pkgconfig mingw-w64-x86_64-pkgconf tar wget gettext gettext-devel svn
+

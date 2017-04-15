@@ -1,0 +1,48 @@
+diff -ru postgresql-9.6.2/contrib/sslinfo/Makefile postgresql-9.6.2-patched/contrib/sslinfo/Makefile
+--- postgresql-9.6.2/contrib/sslinfo/Makefile	2017-02-06 21:45:25.000000000 +0000
++++ postgresql-9.6.2-patched/contrib/sslinfo/Makefile	2017-04-08 03:19:06.425638500 +0100
+@@ -19,4 +19,4 @@
+ include $(top_srcdir)/contrib/contrib-global.mk
+ endif
+ 
+-SHLIB_LINK += $(filter -lssl -lcrypto -lssleay32 -leay32, $(LIBS))
++SHLIB_LINK += $(filter -lssl -lcrypto -leay32 -lssleay32 -lz, $(LIBS))
+diff -ru postgresql-9.6.2/src/backend/Makefile postgresql-9.6.2-patched/src/backend/Makefile
+--- postgresql-9.6.2/src/backend/Makefile	2017-02-06 21:45:25.000000000 +0000
++++ postgresql-9.6.2-patched/src/backend/Makefile	2017-04-08 03:19:06.495691800 +0100
+@@ -43,7 +43,7 @@
+ LIBS := $(filter-out -lpgport -lpgcommon, $(LIBS)) $(LDAP_LIBS_BE)
+ 
+ # The backend doesn't need everything that's in LIBS, however
+-LIBS := $(filter-out -lz -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
++LIBS := $(filter-out -lreadline -ledit -ltermcap -lncurses -lcurses, $(LIBS))
+ 
+ ifeq ($(with_systemd),yes)
+ LIBS += -lsystemd
+@@ -80,7 +80,7 @@
+ endif # cygwin
+ 
+ ifeq ($(PORTNAME), win32)
+-LIBS += -lsecur32
++LIBS += -lcrypt32 -lgdi32 -lsecur32
+ 
+ postgres: $(OBJS) $(WIN32RES)
+ 	$(CC) $(CFLAGS) $(LDFLAGS) $(LDFLAGS_EX) -Wl,--stack=$(WIN32_STACK_RLIMIT) -Wl,--export-all-symbols -Wl,--out-implib=libpostgres.a $(call expand_subsys,$(OBJS)) $(WIN32RES) $(LIBS) -o $@$(X)
+diff -ru postgresql-9.6.2/src/interfaces/libpq/Makefile postgresql-9.6.2-patched/src/interfaces/libpq/Makefile
+--- postgresql-9.6.2/src/interfaces/libpq/Makefile	2017-02-06 21:45:25.000000000 +0000
++++ postgresql-9.6.2-patched/src/interfaces/libpq/Makefile	2017-04-08 03:37:44.314033400 +0100
+@@ -69,12 +69,12 @@
+ # shared library link.  (The order in which you list them here doesn't
+ # matter.)
+ ifneq ($(PORTNAME), win32)
+-SHLIB_LINK += $(filter -lcrypt -ldes -lcom_err -lcrypto -lk5crypto -lkrb5 -lgssapi_krb5 -lgss -lgssapi -lssl -lsocket -lnsl -lresolv -lintl, $(LIBS)) $(LDAP_LIBS_FE) $(PTHREAD_LIBS)
++SHLIB_LINK += -lz $(filter -lcrypt -ldes -lcom_err -lcrypto -lk5crypto -lkrb5 -lgssapi_krb5 -lgss -lgssapi -lssl -lsocket -lnsl -lresolv -lintl, $(LIBS)) $(LDAP_LIBS_FE) $(PTHREAD_LIBS)
+ else
+ SHLIB_LINK += $(filter -lcrypt -ldes -lcom_err -lcrypto -lk5crypto -lkrb5 -lgssapi32 -lssl -lsocket -lnsl -lresolv -lintl $(PTHREAD_LIBS), $(LIBS)) $(LDAP_LIBS_FE)
+ endif
+ ifeq ($(PORTNAME), win32)
+-SHLIB_LINK += -lshell32 -lws2_32 -lsecur32 $(filter -leay32 -lssleay32 -lcomerr32 -lkrb5_32, $(LIBS))
++SHLIB_LINK += -lssleay32 -leay32 -lz -lcrypt32 -lgdi32 -lshell32 -lws2_32 -lsecur32
+ endif
+ 
+ SHLIB_EXPORTS = exports.txt

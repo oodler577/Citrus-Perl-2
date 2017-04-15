@@ -1,0 +1,4 @@
+#!/bin/sh
+
+. CITRUS_BUILD_REPLACE_ENV
+
