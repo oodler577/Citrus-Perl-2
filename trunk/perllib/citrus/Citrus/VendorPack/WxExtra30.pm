@@ -29,7 +29,7 @@ sub new {
         Wx::Perl::ProcessStream
     );
     
-    push( @modulelist, qw(Wx::GLCanvas)) unless CP::IsLinux();
+    push( @modulelist, qw(Wx::GLCanvas));#  unless CP::IsLinux();
     
     # push ( @modulelist, 'Wx::ActiveX') if CP::IsWindows;
     

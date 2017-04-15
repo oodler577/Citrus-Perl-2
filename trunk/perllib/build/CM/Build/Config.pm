@@ -38,7 +38,7 @@ our $defaults = {
     wxwidgets30  => '3.0.2',
     perlversion  => '5.24.1',
     flavour      => 'standard',
-    release      => 20,
+    release      => 30,
     mingwversion => 'SEH',
 };
 
