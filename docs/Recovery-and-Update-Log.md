@@ -19,3 +19,7 @@ Recovery records distinguish SVN data, the converted Git history, archive integr
 ## Future modernization entries
 
 For each change, record a date, commit, affected layer, previous and new component versions, the reason for the change, and build or runtime evidence. For modified upstream files, retain original notices and identify what changed and when in the file. Link the exact toolchain and input archives or hashes used for each result. Record results against the same smoke checks used for the historical runtime.
+
+## GitHub import
+
+GitHub’s regular Git blob limit required moving the 233,478,797-byte historical `win32/builder.patch` to Git LFS. The converted history retains both tags and all 32 SVN commits, including their revision metadata. Git IDs affected by that conversion changed. The [commit map](svn-import-commit-map.csv) records the original archival Git IDs and their equivalents on GitHub.
