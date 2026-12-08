@@ -108,8 +108,32 @@ try {
         Copy-Item -LiteralPath (Join-Path $compilerBin $dll) -Destination $perlBin
     }
     $executable = Join-Path $perlBin 'perl.exe'
+    $env:Path = "$perlBin;$compilerBin;$env:SystemRoot\System32;$env:SystemRoot"
+    $launcher = Join-Path $build 'launcher'
+    $repoRoot = Split-Path $PSScriptRoot -Parent
+    Copy-Item -LiteralPath (Join-Path $repoRoot 'citrusexec') -Destination $launcher -Recurse
+    $launcherBinaries = Join-Path $launcher 'msw\x64'
+    foreach ($name in 'citrusexec.exe', 'cpwinhelper.exe') {
+        Remove-Item -LiteralPath (Join-Path $launcherBinaries $name) -Force
+    }
+    $perlImportLibrary = & $executable -MConfig -e 'print $Config{libperl}'
+    if ($LASTEXITCODE -ne 0 -or $perlImportLibrary -notmatch '^lib(perl[0-9]+)\.a$') {
+        throw "Unexpected import library for the compiled Perl: '$perlImportLibrary'."
+    }
+    $linkPerl = "-l$($Matches[1])"
+    Push-Location $launcher
+    try {
+        Invoke-Checked $make @('-f', 'makefile.gcc', 'exec', 'CITRUSARCH64=1',
+            "CITRUSROOT=$($install.Replace('\', '/'))", "LIBPERL=$linkPerl", 'CITRUS_CRT_LIB=')
+    } finally {
+        Pop-Location
+    }
+    foreach ($name in 'citrusexec.exe', 'cpwinhelper.exe') {
+        $binary = Join-Path $launcherBinaries $name
+        if (!(Test-Path -LiteralPath $binary -PathType Leaf)) { throw "Missing newly built launcher $binary" }
+        Get-FileHash -LiteralPath $binary -Algorithm SHA256
+    }
     if ($WithWx) {
-        $env:Path = "$perlBin;$compilerBin;$env:SystemRoot\System32;$env:SystemRoot"
         $moduleRoot = Join-Path $build 'modules'
         $null = New-Item -ItemType Directory -Path $moduleRoot
         foreach ($module in $profile.dependencies) {

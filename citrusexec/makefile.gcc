@@ -1,6 +1,7 @@
 ##//////////////////////////////////////////////////////////////////////////
 ##// File          makefile.gcc
 ##// Copyright:    Copyright (c) 2012 Mark Dootson
+##// Modified December 7, 2026 to make the C runtime linker option configurable.
 ##// Licence:      This program is free software; you can redistribute it 
 ##//               and/or modify it under the same terms as Perl itself
 ##//////////////////////////////////////////////////////////////////////////
@@ -32,7 +33,8 @@ CC=gcc
 RC=windres
 CFLAGS=-DNDEBUG -O2 -s $(CITRUSEXTRAFLAGS) -D_CONSOLE -DNO_STRICT -DHAVE_DES_FCRYPT -DCONSERVATIVE -DUSE_SITECUSTOMIZE -DPRIVLIB_LAST_IN_INC -DPERL_IMPLICIT_CONTEXT -DPERL_IMPLICIT_SYS -DUSE_PERLIO -DHASATTRIBUTE -fno-strict-aliasing -mms-bitfields -I$(COREPATH)
 LDFLAGS=-s -L$(COREPATH)
-LDLIBS= -lmoldname -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -lnetapi32 -luuid -lws2_32 -lmpr -lwinmm -lversion -lodbc32 -lodbccp32 -lcomctl32 -lmsvcrt -lpthread
+CITRUS_CRT_LIB ?= -lmsvcrt
+LDLIBS= -lmoldname -lkernel32 -luser32 -lgdi32 -lwinspool -lcomdlg32 -ladvapi32 -lshell32 -lole32 -loleaut32 -lnetapi32 -luuid -lws2_32 -lmpr -lwinmm -lversion -lodbc32 -lodbccp32 -lcomctl32 $(CITRUS_CRT_LIB) -lpthread
 
 NOOP=$(PERL) -e1
 

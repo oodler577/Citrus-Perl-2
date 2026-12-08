@@ -3,6 +3,7 @@ name: Windows Perl build
 on:
   push:
     branches: [modernize/perl-build-profiles]
+    paths: ['build/**', 'citrusexec/**', '.github/workflows/windows-perl-build.yml']
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,9 @@ jobs:
         if: always()
         with:
           name: windows-perl-${{ matrix.perl }}
-          path: C:/cb/*/logs/
+          path: |
+            C:/cb/*/logs/
+            C:/cb/*/launcher/msw/x64/*.exe
           if-no-files-found: warn
 
   historical:
@@ -55,7 +58,7 @@ jobs:
 
   historical-source:
     runs-on: windows-2022
-    timeout-minutes: 25
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - name: Check out the historical tag
@@ -97,11 +100,18 @@ jobs:
           /usr/bin/perl prepare_perl.pl x64 2>&1 | tee /c/usr/local/citrusbuild/prepare.log
       - name: Run the historical native Perl build
         shell: pwsh
+        working-directory: C:/
         run: |
           $batch = @(Get-ChildItem C:/usr/local/citrusbuild/dist/*/build/buildperl.bat)
           if ($batch.Count -ne 1) { throw 'Expected one generated buildperl.bat.' }
           & cmd.exe /c $batch[0].FullName 2>&1 | Tee-Object C:/usr/local/citrusbuild/native-build.log
           if ($LASTEXITCODE -ne 0) { throw "Historical Perl build failed: $LASTEXITCODE" }
+          $bin = Join-Path $batch[0].Directory.Parent.FullName 'bin'
+          $perl = Join-Path $bin 'perl.exe'
+          $version = & $perl -f -e 'print substr($^V, 1)'
+          if ($LASTEXITCODE -ne 0 -or $version -ne '5.24.1') { throw "Expected installed Perl 5.24.1, got $version." }
+          & $perl -f -V | Tee-Object -Append C:/usr/local/citrusbuild/native-build.log
+          if ($LASTEXITCODE -ne 0) { throw 'Historical perl -V failed.' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:
