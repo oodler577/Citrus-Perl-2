@@ -21,16 +21,16 @@ jobs:
   perl:
     needs: profiles
     runs-on: windows-2022
-    timeout-minutes: 70
+    timeout-minutes: 100
     strategy:
       fail-fast: false
       matrix:
         perl: ${{ fromJSON(needs.profiles.outputs.matrix) }}
     steps:
       - uses: actions/checkout@v4
-      - name: Build and test upstream Perl
+      - name: Build and test Perl, wxPerl and SQLite
         shell: pwsh
-        run: ./build/Build-WindowsPerl.ps1 -PerlVersion '${{ matrix.perl }}' -BuildRoot C:\cb -Jobs 4
+        run: ./build/Build-WindowsPerl.ps1 -PerlVersion '${{ matrix.perl }}' -BuildRoot C:\cb -Jobs 4 -WithWx
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -51,4 +51,47 @@ jobs:
         with:
           name: historical-citrus031
           path: C:/citrus031/logs/
+          if-no-files-found: warn
+
+  historical-source:
+    runs-on: windows-2022
+    timeout-minutes: 25
+    steps:
+      - name: Check out the historical tag
+        uses: actions/checkout@v4
+        with:
+          ref: v5.24.1.30
+      - name: Install MSYS2
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MSYS
+          install: perl tar patch
+      - name: Stage the original build path and period compiler
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory C:/usr/local/citrusbuild
+          & robocopy $env:GITHUB_WORKSPACE C:/usr/local/citrusbuild/trunk /E /XD .git /NJH /NJS /NP
+          if ($LASTEXITCODE -ge 8) { throw "Copy failed with exit code $LASTEXITCODE." }
+          exit 0
+        working-directory: C:/
+      - name: Fetch the original GCC archive and run the tagged preparation script
+        shell: msys2 {0}
+        working-directory: C:/
+        run: |
+          set -euo pipefail
+          cd /c/usr/local/citrusbuild/trunk
+          mkdir -p win32/mingwzips /usr/local/bin
+          printf '%s\n' '#!/usr/bin/bash' 'exec "/c/Program Files/7-Zip/7z.exe" "$@"' > /usr/local/bin/7za
+          chmod +x /usr/local/bin/7za
+          export PATH=/usr/local/bin:$PATH
+          archive=x86_64-4.9.3-release-posix-seh-rt_v5-rev1.2.7z
+          curl.exe --fail --location --silent --show-error --retry 3 --output "win32/mingwzips/$archive" "https://netix.dl.sourceforge.net/project/citrusperl/mingw_for_perl/$archive"
+          echo "d4a1e6918fd627db03df6b205bd55aa7c8a0e81b4d52578fcff95fcea0f6141f  win32/mingwzips/$archive" | sha256sum -c -
+          cd scripts
+          perl prepare_perl.pl x64 2>&1 | tee /c/usr/local/citrusbuild/prepare.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-source-preparation
+          path: C:/usr/local/citrusbuild/prepare.log
           if-no-files-found: warn

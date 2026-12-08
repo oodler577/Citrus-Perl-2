@@ -22,12 +22,58 @@
     "5.42.3": {
       "url": "https://www.cpan.org/src/5.0/perl-5.42.3.tar.gz",
       "sha256": "1137740985837b5cdf15f0cfab932279dcb4352f912fed6fc144e8b4f0823627",
-      "patchSets": ["CVE-2026-15534"]
+      "patchSets": [
+        "CVE-2026-15534"
+      ]
     },
     "5.44.0": {
       "url": "https://www.cpan.org/src/5.0/perl-5.44.0.tar.gz",
       "sha256": "3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3",
-      "patchSets": ["CVE-2026-15534"]
+      "patchSets": [
+        "CVE-2026-15534"
+      ]
     }
+  },
+  "dependencies": [
+    {
+      "build": "make",
+      "url": "https://cpan.metacpan.org/authors/id/L/LE/LEONT/Module-Build-0.4234.tar.gz",
+      "sha256": "66aeac6127418be5e471ead3744648c766bd01482825c5b66652675f2bc86a8f"
+    },
+    {
+      "build": "make",
+      "url": "https://cpan.metacpan.org/authors/id/S/SI/SIMONW/Module-Pluggable-6.4.tar.gz",
+      "sha256": "970fd13accd3d538e637db080ebbd9898020c8b5591837c8493a39edd737922d"
+    },
+    {
+      "build": "build",
+      "url": "https://cpan.metacpan.org/authors/id/M/MB/MBARBON/ExtUtils-XSpp-0.19.tar.gz",
+      "sha256": "00a7372695fc10f9f3a2fe3343ab758f3887ca35865520c2a2eb67b360c03d34"
+    },
+    {
+      "build": "make",
+      "url": "https://cpan.metacpan.org/authors/id/H/HM/HMBRAND/DBI-1.656.tgz",
+      "sha256": "ab5f2b9aef00951ed4598723d6131a00b03e68193478dd5e5f211015520a6ef0"
+    },
+    {
+      "build": "make",
+      "url": "https://cpan.metacpan.org/authors/id/I/IS/ISHIGAKI/DBD-SQLite-1.78.tar.gz",
+      "sha256": "efbad7794bafaa4e7476c07445a33bbfe1040e380baa3395a02635eebe3859d5"
+    },
+    {
+      "build": "alien-wxwidgets",
+      "url": "https://github.com/sciurius/perl-Alien-wxWidgets/releases/download/R0.73/Alien-wxWidgets-0.73.tar.gz",
+      "sha256": "4f230858ad7010c05f6bf9e111f686fe7ccc027be9826e9588a68640c3bd4872"
+    },
+    {
+      "build": "make",
+      "url": "https://github.com/sciurius/wxPerl/releases/download/R3.010/Wx-3.010.tar.gz",
+      "sha256": "02883c8bc82e5784f4a1e2ad53ba2ce704d3d5d6b67f200788263fdd0fdf7da8"
+    }
+  ],
+  "wxWidgets": {
+    "version": "3.2.8",
+    "url": "https://github.com/wxWidgets/wxWidgets/releases/download/v3.2.8/wxWidgets-3.2.8.tar.bz2",
+    "sha256": "c74784904109d7229e6894c85cfa068f1106a4a07c144afd78af41f373ee0fe6"
   }
 }

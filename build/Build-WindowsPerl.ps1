@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
     [string] $PerlVersion,
+    [switch] $WithWx,
     [Parameter(Mandatory)] [string] $BuildRoot,
     [ValidateRange(1, 64)] [int] $Jobs = 2
 )
@@ -92,7 +93,7 @@ try {
     Invoke-Checked (Join-Path $compilerBin 'gcc.exe') @('-v')
     $make = Join-Path $compilerBin 'mingw32-make.exe'
     $makeArgs = @("CCHOME=$compiler", "INST_TOP=$install", 'USE_NO_REGISTRY=define',
-        "PLMAKE=$make")
+        'PLMAKE=mingw32-make')
     Push-Location (Join-Path $source 'win32')
     try {
         Invoke-Checked $make ($makeArgs + @("-j$Jobs"))
@@ -107,6 +108,47 @@ try {
         Copy-Item -LiteralPath (Join-Path $compilerBin $dll) -Destination $perlBin
     }
     $executable = Join-Path $perlBin 'perl.exe'
+    if ($WithWx) {
+        $env:Path = "$perlBin;$compilerBin;$env:SystemRoot\System32;$env:SystemRoot"
+        $moduleRoot = Join-Path $build 'modules'
+        $null = New-Item -ItemType Directory -Path $moduleRoot
+        foreach ($module in $profile.dependencies) {
+            $archive = Get-VerifiedFile $module
+            $directory = [IO.Path]::GetFileName($archive) -replace '\.(tar\.gz|tgz)$', ''
+            Invoke-Checked "$env:SystemRoot\System32\tar.exe" @('-xzf', $archive, '-C', $moduleRoot)
+            Push-Location (Join-Path $moduleRoot $directory)
+            try {
+                switch ($module.build) {
+                    'make' {
+                        Invoke-Checked $executable @('Makefile.PL')
+                        Invoke-Checked $make @()
+                        Invoke-Checked $make @('test')
+                        Invoke-Checked $make @('install')
+                    }
+                    'build' {
+                        Invoke-Checked $executable @('Build.PL')
+                        Invoke-Checked $executable @('Build')
+                        # XSpp is exercised by the Wx build and its tests. Its own test-only dependencies are outside this trial.
+                        Invoke-Checked $executable @('Build', 'install')
+                    }
+                    'alien-wxwidgets' {
+                        $wx = Get-VerifiedFile $profile.wxWidgets
+                        Copy-Item -LiteralPath $wx -Destination .
+                        Invoke-Checked $executable @('Build.PL', '--wxWidgets-build',
+                            "--wxWidgets-version=$($profile.wxWidgets.version)", '--wxWidgets-source=tar.bz2',
+                            '--wxWidgets-build-opengl')
+                        Invoke-Checked $executable @('Build')
+                        Invoke-Checked $executable @('Build', 'test')
+                        Invoke-Checked $executable @('Build', 'install')
+                    }
+                    default { throw "Unknown module build method $($module.build)." }
+                }
+            } finally {
+                Pop-Location
+            }
+        }
+    }
+
     $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
     $actual = & $executable -e 'print substr($^V, 1)'
     if ($LASTEXITCODE -ne 0 -or $actual -ne $PerlVersion) {
@@ -114,6 +156,23 @@ try {
     }
     & $executable -V | Tee-Object -FilePath (Join-Path $logs 'perl-V.txt')
     if ($LASTEXITCODE -ne 0) { throw 'perl -V failed.' }
+    if ($WithWx) {
+        Invoke-Checked $executable @((Join-Path $PSScriptRoot 'test-wx-sqlite.pl'))
+    }
+
+    # Move the installed tree so a lookup into the original install path cannot pass by accident.
+    $relocated = Join-Path $build 'relocated Perl'
+    Move-Item -LiteralPath $install -Destination $relocated
+    try {
+        $movedPerl = Join-Path $relocated 'bin\perl.exe'
+        Invoke-Checked $movedPerl @('-MCwd', '-MConfig', '-MFile::Spec', '-e',
+            'die unless $Config{ptrsize} == 8; print qq(Relocated Perl $^V: @INC\n);')
+        if ($WithWx) {
+            Invoke-Checked $movedPerl @((Join-Path $PSScriptRoot 'test-wx-sqlite.pl'))
+        }
+    } finally {
+        Move-Item -LiteralPath $relocated -Destination $install
+    }
 } finally {
     $env:Path = $oldPath
     foreach ($name in $environmentNames) {
