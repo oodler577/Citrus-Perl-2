@@ -2,7 +2,8 @@
 param([Parameter(Mandatory)] [string] $Root)
 
 $ErrorActionPreference = 'Stop'
-$log = Join-Path $Root 'logs\packaging.txt'
+$logs = Join-Path $Root 'logs'
+$log = Join-Path $logs 'packaging.txt'
 Start-Transcript -LiteralPath $log
 try {
     $runtime = Join-Path $Root 'perl'
