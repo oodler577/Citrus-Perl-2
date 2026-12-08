@@ -1,6 +1,7 @@
 //////////////////////////////////////////////////////////////////////////
 // File          citrusprocs.c
 // Copyright:    Copyright (c) 2012 Mark Dootson
+// Modified December 7, 2026 to preserve native Windows handle width.
 // Licence:      This program is free software; you can redistribute it 
 //               and/or modify it under the same terms as Perl itself
 //////////////////////////////////////////////////////////////////////////
@@ -130,15 +131,15 @@ citrus_reset_handles_ifneeded( char *mycommand )
     
     /* Get Std Handles and redirect */
     
-    hCrtOUT = _open_osfhandle( (long) GetStdHandle(STD_OUTPUT_HANDLE), _O_TEXT );
+    hCrtOUT = _open_osfhandle( (intptr_t) GetStdHandle(STD_OUTPUT_HANDLE), _O_TEXT );
     pfout = PerlIO_fdopen( hCrtOUT , "w" );
     *PerlIO_stdout() = *pfout;
     
-    hCrtERR = _open_osfhandle( (long) GetStdHandle(STD_ERROR_HANDLE), _O_TEXT );
+    hCrtERR = _open_osfhandle( (intptr_t) GetStdHandle(STD_ERROR_HANDLE), _O_TEXT );
     pferr = PerlIO_fdopen( hCrtERR,  "w" );
     *PerlIO_stderr() = *pferr;
      
-    hCrtINP = _open_osfhandle( (long) GetStdHandle(STD_INPUT_HANDLE), _O_TEXT );
+    hCrtINP = _open_osfhandle( (intptr_t) GetStdHandle(STD_INPUT_HANDLE), _O_TEXT );
     pfinp = PerlIO_fdopen( hCrtINP,  "r" );
     *PerlIO_stdin()  = *pfinp;
     
