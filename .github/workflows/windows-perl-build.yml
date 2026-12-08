@@ -1,0 +1,54 @@
+name: Windows Perl build
+
+on:
+  push:
+    branches: [modernize/perl-build-profiles]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  profiles:
+    runs-on: ubuntu-latest
+    outputs:
+      matrix: ${{ steps.profiles.outputs.matrix }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: profiles
+        run: echo "matrix=$(jq -c '.perl | keys' build/windows-x64.json)" >> "$GITHUB_OUTPUT"
+
+  perl:
+    needs: profiles
+    runs-on: windows-2022
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        perl: ${{ fromJSON(needs.profiles.outputs.matrix) }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test upstream Perl
+        shell: pwsh
+        run: ./build/Build-WindowsPerl.ps1 -PerlVersion '${{ matrix.perl }}' -BuildRoot C:\cb -Jobs 4
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: windows-perl-${{ matrix.perl }}
+          path: C:/cb/*/logs/
+          if-no-files-found: warn
+
+  historical:
+    runs-on: windows-2022
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise Citrus 031
+        shell: pwsh
+        run: ./build/Test-Citrus031.ps1 -Root C:\citrus031
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: historical-citrus031
+          path: C:/citrus031/logs/
+          if-no-files-found: warn
