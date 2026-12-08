@@ -4,6 +4,7 @@ use Citrus;
 use Citrus::Utils;
 use Citrus::Constant qw(:citrusexec);
 use Citrus::Utils::Executable;
+use Citrus::Dist::Config;
 use Citrus::Dist::Create;
 use Wx;
 use Wx::Event ();
@@ -40,6 +41,15 @@ for my $probe (
 }
 unlink $script or die "Remove temporary script: $!";
 
+# The Create Distribution panel writes the archive configuration before calling create_distribution.
+my $writer = Citrus::Dist::Config->new;
+my $config = $writer->get_config;
+$config->{DistName} = 'CitrusArchiveProbe';
+$config->{DistLongName} = 'Citrus Archive Probe';
+$config->{Relocated} = 0;
+my $template = "$root/vendor/lib/auto/share/dist/Citrus";
+$writer->write_config($config, "$template/temp/Citrus.pm", "$template/template/Citrus.pm");
+
 my $app = Citrus031PackagingApp->new;
 $app->MainLoop;
 die "Distribution creation failed\n" unless $Citrus031PackagingApp::completed;
@@ -56,8 +66,8 @@ sub OnInit {
     $app->{timer} = $timer;
     Wx::Event::EVT_TIMER($frame, -1, sub {
         my $distribution = Citrus::Dist::Create->new(
-            distname => 'CitrusArchiveProbe', longdistname => 'Citrus Archive Probe',
-            signature => Citrus::Signature(), release => Citrus::Release(),
+            distname => $config->{DistName}, longdistname => $config->{DistLongName},
+            signature => $config->{Signature}, release => $config->{Release},
             makenewstyle => 1,
         );
         $completed = $distribution->create_distribution;
