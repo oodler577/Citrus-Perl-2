@@ -1,6 +1,7 @@
 //////////////////////////////////////////////////////////////////////////
 // File          main.c
 // Copyright:    Copyright (c) 2012 Mark Dootson
+// Modified December 7, 2026 to support Perl 5.38 and newer.
 // Licence:      This program is free software; you can redistribute it 
 //               and/or modify it under the same terms as Perl itself
 //////////////////////////////////////////////////////////////////////////
@@ -152,26 +153,14 @@ int main ( int argc, char **argv )
 #endif
 	strcat(scriptpath, relativescript);
 		
-    /* environment */
-    /* NO SAFE PUTENV on OSX 10.11 ? */
-#ifdef PERL_DARWIN
-    if( runflags & CITRUS_APP_CLEARENVIRONMENT )
-	{
-		clear_environment();
+    if (runflags & CITRUS_APP_CLEARENVIRONMENT) {
+        clear_environment();
     }
 
-#else
-
-    if( runflags & CITRUS_APP_CLEARENVIRONMENT )
-	{
-		clear_environment();
-        PL_use_safe_putenv = TRUE;
-	} else {
-        PL_use_safe_putenv = FALSE;
-	}
-
+    /* Perl 5.38 made safe environment updates unconditional. */
+#if !defined(PERL_DARWIN) && PERL_REVISION == 5 && PERL_VERSION < 38
+    PL_use_safe_putenv = !!(runflags & CITRUS_APP_CLEARENVIRONMENT);
 #endif
-	
 
     PERL_GPROF_MONCONTROL(0);
 
