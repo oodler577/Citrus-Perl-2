@@ -3,6 +3,7 @@
 # Created       Tue Jul 26 01:37:21 2011
 # svn id        $Id: installbaseconfig.pl 178 2013-04-03 00:34:52Z Mark Dootson $
 # Copyright:    Copyright (c) 2011 Mark Dootson
+# Modified December 7, 2026 to stage the manifest-listed Windows thread DLL.
 # Licence:      This program is free software; you can redistribute it 
 #               and/or modify it under the same terms as Perl itself
 #########################################################################################
@@ -504,6 +505,8 @@ sub create_config {
             my $sourcelibstdcpp = $perlinstallroot . '/' .  $mingwbuilderheadname . '/bin/' . $libstdcname;
             my $targetlibgcc = $perlinstallroot . '/apps/CPerlDepExec/' . $gcclibname;
             my $targetlibstdcpp = $perlinstallroot . '/apps/CPerlDepExec/' . $libstdcname;
+            my $sourcelibpthread = $perlinstallroot . '/' . $mingwbuilderheadname . '/bin/libwinpthread-1.dll';
+            my $targetlibpthread = $perlinstallroot . '/apps/CPerlDepExec/libwinpthread-1.dll';
             my $perlnumber = $perlname;
             $perlnumber =~ s/-//g;
             my $libperl = qq(perl${perlnumber}.dll);
@@ -514,6 +517,7 @@ sub create_config {
             
             for my $item ( [ $sourcelibgcc, $targetlibgcc ],
                            [ $sourcelibstdcpp, $targetlibstdcpp ],
+                           [ $sourcelibpthread, $targetlibpthread ],
                            [ $sourcelibperl, $targetlibperl ]
                           ) {
                 if( -f $item ->[1] ) {

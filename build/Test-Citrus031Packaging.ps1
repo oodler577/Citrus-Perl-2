@@ -31,6 +31,12 @@ try {
     $expectedRoot = $target.Replace('\', '/')
     & (Join-Path $target 'bin\perl.exe') -MCitrus -e 'print Citrus::RootPath()'
     if ($LASTEXITCODE -ne 0) { throw 'Recipient could not load Citrus.' }
+    # The published 031 tree lists this DLL in the private assembly manifest but ships it only in bin.
+    $threadDll = Join-Path $target 'apps\CPerlDepExec\libwinpthread-1.dll'
+    if (!(Test-Path -LiteralPath $threadDll -PathType Leaf)) {
+        Copy-Item -LiteralPath (Join-Path $target 'bin\libwinpthread-1.dll') -Destination $threadDll
+        Write-Host 'Staged the missing manifest-listed DLL in the extracted recipient tree.'
+    }
     foreach ($name in 'package-probe-console', 'package-probe') {
         $receipt = Join-Path $stage "$name-receipt.txt"
         $launcher = Start-Process -FilePath (Join-Path $target "apps\$name.exe") -WorkingDirectory $stage -ArgumentList ('"' + $receipt + '"') -PassThru -RedirectStandardOutput (Join-Path $logs "$name-out.txt") -RedirectStandardError (Join-Path $logs "$name-error.txt")
