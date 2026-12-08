@@ -58,7 +58,7 @@ $logs = Join-Path $build 'logs'
 $null = New-Item -ItemType Directory -Path $downloads, $toolRoot, $logs
 Start-Transcript -LiteralPath (Join-Path $logs 'build.txt')
 $oldPath = $env:Path
-$environmentNames = 'PERL5LIB', 'PERLLIB', 'PERL5OPT', 'PERL_LOCAL_LIB_ROOT', 'PERL_MB_OPT', 'PERL_MM_OPT', 'MAKEFLAGS'
+$environmentNames = 'PERL5LIB', 'PERLLIB', 'PERL5OPT', 'PERL_LOCAL_LIB_ROOT', 'PERL_MB_OPT', 'PERL_MM_OPT', 'MAKEFLAGS', 'HARNESS_OPTIONS'
 $oldEnvironment = @{}
 try {
     foreach ($name in $environmentNames) {
@@ -97,7 +97,9 @@ try {
     Push-Location (Join-Path $source 'win32')
     try {
         Invoke-Checked $make ($makeArgs + @("-j$Jobs"))
+        $env:HARNESS_OPTIONS = "j$Jobs"
         Invoke-Checked $make ($makeArgs + @('test-notty'))
+        [Environment]::SetEnvironmentVariable('HARNESS_OPTIONS', $null)
         Invoke-Checked $make ($makeArgs + @('install'))
     } finally {
         Pop-Location

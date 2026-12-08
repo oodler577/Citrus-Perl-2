@@ -24,15 +24,21 @@ print {$fh} join('|', Citrus::RootPath(), $^V, $Wx::VERSION, $DBI::VERSION), "\n
 close $fh or die "Close $receipt: $!";
 PROBE
 close $file or die "Close $script: $!";
-my $launcher = Citrus::Utils::Executable->new(
-    appname => 'Citrus package probe',
-    execname => 'package-probe.exe',
-    scriptpath => $script,
-    flags => CITRUS_APP_GUI | CITRUS_APP_CLEARENVIRONMENT,
-);
-$launcher->create_exec;
+for my $probe (
+    ['package-probe-console.exe', CITRUS_APP_CONSOLE],
+    ['package-probe.exe', CITRUS_APP_GUI],
+) {
+    my ($name, $mode) = @$probe;
+    my $launcher = Citrus::Utils::Executable->new(
+        appname => 'Citrus package probe',
+        execname => $name,
+        scriptpath => $script,
+        flags => $mode | CITRUS_APP_CLEARENVIRONMENT,
+    );
+    $launcher->create_exec;
+    print "Created ", $launcher->get_target_execpath, "\n";
+}
 unlink $script or die "Remove temporary script: $!";
-print "Created ", $launcher->get_target_execpath, "\n";
 
 my $app = Citrus031PackagingApp->new;
 $app->MainLoop;

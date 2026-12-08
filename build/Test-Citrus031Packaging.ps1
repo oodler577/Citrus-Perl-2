@@ -27,19 +27,25 @@ try {
     $env:Path = "$env:SystemRoot\System32;$env:SystemRoot"
     $process = Start-Process -FilePath (Join-Path $target 'bin\relocateperl.exe') -WorkingDirectory $target -Wait -PassThru
     if ($process.ExitCode -ne 0) { throw "Recipient relocation exit code: $($process.ExitCode)." }
-    $receipt = Join-Path $stage 'launcher-receipt.txt'
-    $launcher = Start-Process -FilePath (Join-Path $target 'apps\package-probe.exe') -WorkingDirectory $stage -ArgumentList ('"' + $receipt + '"') -PassThru
-    if (!$launcher.WaitForExit(45000)) {
-        Stop-Process -Id $launcher.Id
-        throw 'Historical launcher did not exit within 45 seconds.'
-    }
-    if ($launcher.ExitCode -ne 0) { throw "Packaged launcher exit code: $($launcher.ExitCode)." }
-    $observed = Get-Content -LiteralPath $receipt -Raw
     $expectedRoot = $target.Replace('\', '/')
-    if (!$observed.StartsWith("$expectedRoot|v5.24.1|", [StringComparison]::OrdinalIgnoreCase)) {
-        throw "The generated launcher reported the wrong runtime: $observed"
+    & (Join-Path $target 'bin\perl.exe') -MCitrus -e 'print Citrus::RootPath()'
+    if ($LASTEXITCODE -ne 0) { throw 'Recipient could not load Citrus.' }
+    foreach ($name in 'package-probe-console', 'package-probe') {
+        $receipt = Join-Path $stage "$name-receipt.txt"
+        $launcher = Start-Process -FilePath (Join-Path $target "apps\$name.exe") -WorkingDirectory $stage -ArgumentList ('"' + $receipt + '"') -PassThru -RedirectStandardOutput (Join-Path $logs "$name-out.txt") -RedirectStandardError (Join-Path $logs "$name-error.txt")
+        if (!$launcher.WaitForExit(45000)) {
+            $launcher.Refresh()
+            $title = $launcher.MainWindowTitle
+            Stop-Process -Id $launcher.Id -ErrorAction SilentlyContinue
+            throw "$name did not exit within 45 seconds. Window title was '$title'."
+        }
+        if ($launcher.ExitCode -ne 0) { throw "$name exit code: $($launcher.ExitCode)." }
+        $observed = Get-Content -LiteralPath $receipt -Raw
+        if (!$observed.StartsWith("$expectedRoot|v5.24.1|", [StringComparison]::OrdinalIgnoreCase)) {
+            throw "$name reported the wrong runtime: $observed"
+        }
+        Write-Host "$name returned $observed"
     }
-    Write-Host $observed
 } finally {
     Stop-Transcript
 }
