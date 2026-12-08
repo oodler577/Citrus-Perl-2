@@ -43,12 +43,15 @@ jobs:
 
   historical:
     runs-on: windows-2022
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - name: Exercise Citrus 031
         shell: pwsh
         run: ./build/Test-Citrus031.ps1 -Root C:\citrus031
+      - name: Create and exercise an original Citrus application archive
+        shell: pwsh
+        run: ./build/Test-Citrus031Packaging.ps1 -Root C:\citrus031
       - uses: actions/upload-artifact@v4
         if: always()
         with:
