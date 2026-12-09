@@ -1,0 +1,79 @@
+name: Release Citrus Perl 2 Windows runtimes
+on:
+  push:
+    branches: [release/citrus-windows-runtime-preview]
+    paths: ['release/**', '.github/workflows/release-windows-runtime.yml']
+permissions:
+  contents: read
+concurrency:
+  group: citrus-windows-runtime-preview
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        perl: ['5.42.3', '5.44.0']
+    runs-on: windows-2022
+    timeout-minutes: 100
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test the runtime
+        shell: pwsh
+        run: ./build/Build-WindowsPerl.ps1 -PerlVersion 'MATRIX_EXPR' -BuildRoot C:\cb -Jobs 4 -WithWx
+      - name: Verify a fresh extraction of the release ZIP
+        shell: pwsh
+        run: ./release/Pack-WindowsRuntime.ps1 -PerlVersion 'MATRIX_EXPR' -BuildRoot C:\cb -OutputDirectory C:\citrus-release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: citrus-runtime-MATRIX_EXPR
+          path: C:/citrus-release/*
+          compression-level: 0
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: citrus-build-logs-MATRIX_EXPR
+          path: C:/cb/*/logs/
+          if-no-files-found: warn
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: TOKEN_EXPR
+      GH_REPO: REPO_EXPR
+      TAG: v0.1.0-runtime-preview.1
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: citrus-runtime-*
+          merge-multiple: true
+      - name: Publish verified ZIPs as a prerelease
+        shell: bash
+        run: |
+          set -euo pipefail
+          for version in 5.42.3 5.44.0; do
+            file="citrus-perl-2-windows-x64-perl-$version"
+            test -s "$file.zip"
+            grep -F 'Loaded Wx, ran a GUI event loop, and queried SQLite.' "$file-extracted.txt"
+            unzip -tq "$file.zip"
+          done
+          sha256sum ./*.zip > SHA256SUMS.txt
+          cat > release-notes.md <<'EOF'
+          Portable Windows x64 UCRT runtimes built from upstream Perl source using the Citrus toolchain. Choose Perl 5.42.3 or 5.44.0. Each ZIP includes wxPerl 3.010, wxWidgets 3.2.8, DBI, DBD::SQLite, and the rebuilt Citrus launcher templates.
+
+          Extract the ZIP and run `perl\bin\perl.exe -v` from the extracted folder. Run `perl\bin\perl.exe test-wx-sqlite.pl` for a quick check. Both extracted ZIPs ran the GUI and SQLite tests on Windows Server 2022, from a path with spaces and without the build toolchain on PATH.
+
+          This is a runtime preview. Full Citrus Utilities application packaging and Windows 10 and 11 desktop acceptance are still pending. The ZIPs include build logs and the input profile. The extracted-runtime test transcripts and ZIP checksums are separate downloads.
+
+          [Build from source](https://github.com/oodler577/Citrus-Perl-2/blob/modernize/perl-build-profiles/docs/Build-Modern-Perl-on-Windows.md)
+          EOF
+          gh release create "$TAG" ./*.zip ./*-extracted.txt SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --draft --prerelease \
+            --title 'Citrus Perl 2 Windows x64 runtime preview 1' --notes-file release-notes.md
+          id=$(gh api "repos/$GH_REPO/releases" --jq ".[] | select(.tag_name == \"$TAG\" and .draft) | .id")
+          sha256sum ./*.zip ./*-extracted.txt SHA256SUMS.txt | awk '{sub(/^\.\//,"",$2); print $2 "\tsha256:" $1}' | sort > expected
+          gh api "repos/$GH_REPO/releases/$id/assets" --jq '.[] | [.name, .digest] | @tsv' | sort > actual
+          diff -u expected actual
+          gh release edit "$TAG" --draft=false --prerelease
