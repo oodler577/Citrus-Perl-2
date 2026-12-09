@@ -11,4 +11,4 @@ The smoke test opens a small Wx window, closes it automatically, and checks an S
 
 The build logs include the exact input sources and SHA-256 pins in `windows-x64.json`. The repository includes the Citrus source, build profiles, and reproduction guide.
 
-[Build from source](https://github.com/oodler577/Citrus-Perl-2/blob/modernize/perl-build-profiles/docs/Build-Modern-Perl-on-Windows.md)
+[Build from source](https://github.com/oodler577/Citrus-Perl-2/blob/current/docs/Build-Modern-Perl-on-Windows.md)
