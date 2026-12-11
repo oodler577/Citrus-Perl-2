@@ -39,7 +39,7 @@ git rev-parse HEAD
 | Perl 5.42.3 | `perl-5.42.3.tar.gz` from CPAN, SHA-256 `1137740985837b5cdf15f0cfab932279dcb4352f912fed6fc144e8b4f0823627` |
 | Perl 5.44.0 | `perl-5.44.0.tar.gz` from CPAN, SHA-256 `3b855066b92491cb40e86affb1ca57d1a388aa43e51b91c7806a32c2f65f96c3` |
 | Perl patches | For both profiles, apply upstream patches `568e6fd238867bb9e99fa3f47cba3169009239e0` and `54cf3d44cbbedd17d774e9a37921963e8fd5d0cb` in that order |
-| Native modules and prerequisites | Module-Build 0.4234, Module-Pluggable 6.4, ExtUtils-XSpp 0.19, DBI 1.656, DBD::SQLite 1.78, Alien::wxWidgets 0.73, wxWidgets 3.2.8, Wx 3.010 |
+| Native modules and prerequisites | Module-Build 0.4234, Module-Pluggable 6.4, ExtUtils-XSpp 0.19, DBI 1.656, DBD::SQLite 1.78, Alien::wxWidgets 0.73, wxWidgets 3.2.8, Wx 3.011 |
 
 ## 3. Build and test each Perl
 
@@ -85,7 +85,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Wx and SQLite smoke test failed.' }
 Get-FileHash (Join-Path $build "downloads\perl-$version.tar.gz") -Algorithm SHA256
 ```
 
-Expect `MSWin32-x64-multi-thread` and the selected Perl version. A run built with `-WithWx` reports Wx `3.01` (the installed version from `Wx-3.010.tar.gz`), wxWidgets `3.2.8`, DBI `1.656` and DBD::SQLite `1.78`. It ends the smoke test with `Loaded Wx, ran a GUI event loop, and queried SQLite.` The build transcript contains that message twice, once for the initial installation and once for the moved tree.
+Expect `MSWin32-x64-multi-thread` and the selected Perl version. A run built with `-WithWx` reports Wx `3.011`, wxWidgets `3.2.8`, DBI `1.656` and DBD::SQLite `1.78`. It ends the smoke test with `Loaded Wx, ran a GUI event loop, and queried SQLite.` The build transcript contains that message twice, once for the initial installation and once for the moved tree.
 
 | Native CI job | Result |
 | --- | --- |

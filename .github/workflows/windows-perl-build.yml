@@ -2,7 +2,7 @@ name: Windows Perl build
 
 on:
   push:
-    branches: [modernize/perl-build-profiles]
+    branches: [modernize/perl-build-profiles, modernize/citrus-utilities-gui]
     paths: ['build/**', 'citrusexec/**', '.github/workflows/windows-perl-build.yml']
   workflow_dispatch:
 

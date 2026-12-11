@@ -67,8 +67,8 @@
     },
     {
       "build": "make",
-      "url": "https://github.com/sciurius/wxPerl/releases/download/R3.010/Wx-3.010.tar.gz",
-      "sha256": "02883c8bc82e5784f4a1e2ad53ba2ce704d3d5d6b67f200788263fdd0fdf7da8"
+      "url": "https://github.com/sciurius/wxPerl/releases/download/R3.011/Wx-3.011.tar.gz",
+      "sha256": "70f54bdd3d5a67b1fe707631a5f1c147db7a8a53528e5ddb80591603f772777a"
     }
   ],
   "wxWidgets": {
