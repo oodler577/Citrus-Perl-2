@@ -1,5 +1,7 @@
 # Citrus Perl 2 Windows x64 runtime preview
 
+Double-click `perl/bin/citrusutils.exe` to open Citrus Utilities. [Citrus Utilities guide](https://github.com/oodler577/Citrus-Perl-2/blob/modernize/citrus-utilities-gui/docs/Citrus-Utilities-on-Windows.md).
+
 Extract the ZIP to a folder of your choice. From Command Prompt in that folder:
 
 ```bat
