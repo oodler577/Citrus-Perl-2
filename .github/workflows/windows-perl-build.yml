@@ -3,7 +3,7 @@ name: Windows Perl build
 on:
   push:
     branches: [modernize/perl-build-profiles, modernize/citrus-utilities-gui]
-    paths: ['build/**', 'citrusexec/**', '.github/workflows/windows-perl-build.yml']
+    paths: ['build/**', 'citrusexec/**', 'perllib/**', 'release/**', '.github/workflows/windows-perl-build.yml']
   workflow_dispatch:
 
 permissions:
@@ -32,6 +32,16 @@ jobs:
       - name: Build and test Perl, wxPerl and SQLite
         shell: pwsh
         run: ./build/Build-WindowsPerl.ps1 -PerlVersion '${{ matrix.perl }}' -BuildRoot C:\cb -Jobs 4 -WithWx
+      - name: Package and test the Citrus Utilities desktop preview
+        if: github.ref_name == 'modernize/citrus-utilities-gui'
+        shell: pwsh
+        run: ./release/Pack-WindowsRuntime.ps1 -PerlVersion '${{ matrix.perl }}' -BuildRoot C:/cb -OutputDirectory C:/citrus-gui
+      - uses: actions/upload-artifact@v4
+        if: github.ref_name == 'modernize/citrus-utilities-gui'
+        with:
+          name: citrus-utilities-${{ matrix.perl }}
+          path: C:/citrus-gui/*
+          if-no-files-found: error
       - uses: actions/upload-artifact@v4
         if: always()
         with:

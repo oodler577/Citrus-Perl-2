@@ -32,7 +32,7 @@ sub new {
     my @accelerators;
     
     require Citrus::Utils::Menu::File;
-    require Citrus::Utils::Menu::Tools;
+    require Citrus::Utils::Menu::Tools unless Citrus->can('IsPortableRuntime');
     require Citrus::Utils::Menu::Help;
     my $fmenubar = Wx::MenuBar->new();
     {
@@ -42,7 +42,7 @@ sub new {
         push( @accelerators, $mhandler->GetAccelerators );
     }
     
-    {
+    unless (Citrus->can('IsPortableRuntime')) {
         my $mhandler = Citrus::Utils::Menu::Tools->new(undef);
         my $mmenu = $mhandler->CreateMenu;
         $fmenubar->Append($mmenu, t('&Tools'));
@@ -64,7 +64,8 @@ sub new {
     # Controls
     #---------------------------------------------------------
     
-    my $mainpanelclass = 'Citrus::Utils::Panel::Standard';
+    my $mainpanelclass = Citrus->can('IsPortableRuntime')
+        ? 'Citrus::Utils::Panel::Portable' : 'Citrus::Utils::Panel::Standard';
     
     $mainpanelclass->require;
     my $mainpanel = $mainpanelclass->new($self);

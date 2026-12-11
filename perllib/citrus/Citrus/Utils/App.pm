@@ -61,7 +61,7 @@ sub OnInit {
     my $self = shift;
     $self->SUPER::OnInit( @_ ); # ALWAYS do this first or get unexpected errors
     
-    $self->set_perldb( Citrus::Utils::PerlDB->new );
+    $self->set_perldb( Citrus::Utils::PerlDB->new ) unless Citrus->can('IsPortableRuntime');
     
     #-------------------------------------------------------------
     # Load Standard Icon Bundle
@@ -131,6 +131,15 @@ sub GetSplashInfo {
 
 sub GetConfigFilePath {
     my $self = shift;
+    if (Citrus->can('IsPortableRuntime')) {
+        require Digest::SHA;
+        require File::Path;
+        require File::Spec;
+        my $user = $ENV{LOCALAPPDATA} || $ENV{TEMP};
+        my $config = File::Spec->catdir($user, 'Citrus Perl 2', Digest::SHA::sha1_hex(Citrus::RootPath()));
+        File::Path::make_path($config);
+        return File::Spec->catfile($config, 'wxapp.config');
+    }
     return $self->get_auto_shareroot() . '/app/config/wxapp.config';
 }
 
