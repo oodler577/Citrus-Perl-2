@@ -94,7 +94,7 @@ Expect `MSWin32-x64-multi-thread` and the selected Perl version. A run built wit
 | [Original Citrus 031 packaging](https://github.com/oodler577/Citrus-Perl-2/actions/runs/47959484352/job/147117841077) | The separately extracted historical runtime ran both application launchers. |
 | [Historical 5.24.1 source rebuild](https://github.com/oodler577/Citrus-Perl-2/actions/runs/47959484352/job/147117841432) | The build reached the core tests. Four assertions failed before installation in the separate historical job. |
 
-Both native modern jobs completed the DBD::SQLite suite, including `t/33_non_latin_path.t`. The modern preview ZIPs contain the launcher executables and CI logs. The build procedure generates the local runtime tree. A modern end-to-end Citrus Utilities distribution archive and Windows 10 and 11 desktop acceptance are still pending.
+Both native modern jobs completed the DBD::SQLite suite, including `t/33_non_latin_path.t`. The modern preview ZIPs contain the launcher executables and CI logs. The build procedure generates the local runtime tree. The release packager exercises the [Utilities GUI and portable build operations](Citrus-Utilities-on-Windows.md). Windows 10 and 11 desktop acceptance remains open.
 
 ## 5. Add another upstream Perl version
 

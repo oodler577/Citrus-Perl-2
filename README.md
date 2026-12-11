@@ -1,5 +1,7 @@
 # Citrus Perl
 
+The Windows runtime preview includes Citrus Utilities. Double-click `perl/bin/citrusutils.exe` to inspect the runtime, create a custom distribution, or generate a dependent executable. [Citrus Utilities guide](docs/Citrus-Utilities-on-Windows.md).
+
 Citrus-Perl-2 is an independent recovery of Citrus Perl, Mark Dootson’s desktop Perl distribution for Windows, Linux and Mac OS X. Citrus Perl supplied a complete Perl installation with wxPerl already built, plus tools for placing the runtime at a destination of your choice and passing it on with an application.
 
 - [History and architecture](docs/History-and-Architecture.md) describes the releases, source layout, runtime and build system.

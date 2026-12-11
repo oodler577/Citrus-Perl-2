@@ -38,6 +38,7 @@ use CP::Application (
     usethreads          => 1,
     localresourcepath   => 'SEARCHINC/auto/share/dist/Citrus/app/res',
     locallibpath        => undef,
+    configurewinconsole => Citrus->can('IsPortableRuntime') ? 0 : 1,
     guilogterminal      => 1,
     helpfile            => 'citrusutilities.hhp',
 );

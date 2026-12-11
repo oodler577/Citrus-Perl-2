@@ -51,7 +51,7 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      TAG: ${{ inputs.tag || 'v0.1.0-runtime-preview.1' }}
+      TAG: ${{ inputs.tag || 'v0.1.0-runtime-preview.2' }}
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -69,15 +69,19 @@ jobs:
             file="citrus-perl-2-windows-x64-perl-$version"
             test -s "$file.zip"
             grep -F 'Loaded Wx, ran a GUI event loop, and queried SQLite.' "$file-extracted.txt"
+            grep -F 'Opened relocated Citrus Utilities' "$file-extracted.txt"
+            grep -F 'Ran dependent executable from a relocated custom distribution' "$file-extracted.txt"
             unzip -tq "$file.zip"
           done
           sha256sum ./*.zip > SHA256SUMS.txt
           cat > release-notes.md <<'EOF'
-          Portable Windows x64 UCRT runtimes built from upstream Perl source using the Citrus toolchain. Choose Perl 5.42.3 or 5.44.0. Each ZIP includes wxPerl 3.010, wxWidgets 3.2.8, DBI, DBD::SQLite, and the rebuilt Citrus launcher templates.
+          Portable Windows x64 UCRT runtimes built from upstream Perl source using the Citrus toolchain. Choose Perl 5.42.3 or 5.44.0. Each ZIP includes wxPerl 3.011, wxWidgets 3.2.8, DBI, DBD::SQLite, the rebuilt Citrus launcher templates, and the restored Citrus Utilities desktop application.
 
-          Extract the ZIP and run `perl\bin\perl.exe -v` from the extracted folder. Run `perl\bin\perl.exe test-wx-sqlite.pl` for a quick check. Both extracted ZIPs ran the GUI and SQLite tests on Windows Server 2022, from a path with spaces and without the build toolchain on PATH.
+          Extract the ZIP and double-click `perl/bin/citrusutils.exe` to open Citrus Utilities. You can also run `perl\bin\perl.exe -v` from the extracted folder. Run `perl\bin\perl.exe test-wx-sqlite.pl` for a quick check. Both extracted ZIPs ran the GUI and SQLite tests on Windows Server 2022, from a path with spaces and without the build toolchain on PATH.
 
-          This is a runtime preview. Full Citrus Utilities application packaging and Windows 10 and 11 desktop acceptance are still pending. The ZIPs include build logs and the input profile. The extracted-runtime test transcripts and ZIP checksums are separate downloads.
+          The release checks open Citrus Utilities and run an executable from a relocated custom distribution on Windows Server 2022. Windows 10 and 11 desktop acceptance remains open. The ZIPs include build logs and the input profile. The extracted-runtime test transcripts and ZIP checksums are separate downloads.
+
+          [Citrus Utilities guide](https://github.com/oodler577/Citrus-Perl-2/blob/current/docs/Citrus-Utilities-on-Windows.md)
 
           [Build from source](https://github.com/oodler577/Citrus-Perl-2/blob/current/docs/Build-Modern-Perl-on-Windows.md)
           EOF

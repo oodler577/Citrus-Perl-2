@@ -411,7 +411,7 @@ sub RunApp {
     $appclass->require or croak $@;
     my $app = $appclass->new();
     
-    CP::_setup_windows_console() if CP::IsWindows;
+    CP::_setup_windows_console() if CP::IsWindows && CP::GetConfigValue('configurewinconsole');
     
     # flush any optionerrors and reapply
     # deffered SetVerbose from option handling
@@ -751,6 +751,7 @@ sub make_config {
         usethreads          => { required => 0, default => 0 },
         localresourcepath   => { required => 0, default => 'auto' },
         locallibpath        => { required => 0, default => 'auto' },
+        configurewinconsole => { required => 0, default => 1 },
         guilogterminal      => { required => 0, default => 0 },
     );
     
